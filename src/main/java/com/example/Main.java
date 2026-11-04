@@ -1,7 +1,61 @@
 package com.example;
+import java.util.HashMap;
+import java.util.Scanner;
 
-public class Main {
+public class Main{
+
     public static void main(String[] args) {
-        System.out.println("Hello world!");
+        User user = new User();
+        user.signUp();
+
+        System.out.println("What would you like to do?");
+        String userOption = checkUserOption(new HashMap<String, String>() {
+            {
+                put("1", "Log new exercise");
+                put("2" , "View exercise history");
+            }
+        });
+
+        int option = Integer.parseInt(userOption);
+
+        switch (option) {
+            case 1:
+                System.out.println("Option 1 selected.");
+                Exercise exercise = new Exercise();
+                exercise.logExercise();
+                break;
+            case 2:
+                System.out.println("Option 2 selected.");
+                break;
+            default:
+                System.out.println(userOption);
+                System.out.println("Invalid option.");
+        }
+    }
+
+    // Function to check for user option 
+    public static String checkUserOption(HashMap<String, String> options) 
+    {
+
+        Scanner scanner = new Scanner(System.in);
+        Boolean firstAttempt = true;
+        String option;
+        
+
+        do {
+            if (!firstAttempt) {
+                System.out.println("Invalid input. Please enter a valid option.");
+            }
+
+            for (String key : options.keySet()) {
+                System.out.println(key + ") " + options.get(key));
+            }
+            option = scanner.nextLine();
+            firstAttempt = false;
+
+        }
+        while(!options.containsKey(option));
+
+        return option;
     }
 }

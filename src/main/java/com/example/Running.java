@@ -1,0 +1,24 @@
+package com.example;
+import java.time.Duration;
+import java.util.Scanner;
+
+public class Running extends Exercise {
+    // Additional attributes and methods specific to running can be added here
+    private double distance;
+    private double speed;
+
+    public void logRunningExercise(Duration duration) {
+        Exercise exercise = new Exercise();
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Enter the distance (in kilometers):");
+        distance = scanner.nextDouble();
+
+        speed = distance / duration.toMinutes() * 60; // Calculate speed in km/h
+        System.out.println("Running exercise logged: Distance = " + distance + " km, Speed = " + speed + " km/h");
+
+
+        // Additional code to log running exercise details can be added here
+        // System.out.println("Running exercise logged: Distance = " + distance + " km, Speed = " + speed + " km/h");
+    }
+}
