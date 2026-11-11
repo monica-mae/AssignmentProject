@@ -7,6 +7,10 @@ public class Running extends Exercise {
     private double distance;
     private double speed;
 
+    public double calculateSpeed(double distance, Duration duration){
+        return distance / duration.toMinutes() * 60; // Calculate speed in km/h
+    }
+
     public void logRunningExercise(Duration duration) {
         Exercise exercise = new Exercise();
         Scanner scanner = new Scanner(System.in);
@@ -14,7 +18,7 @@ public class Running extends Exercise {
         System.out.println("Enter the distance (in kilometers):");
         distance = scanner.nextDouble();
 
-        speed = distance / duration.toMinutes() * 60; // Calculate speed in km/h
+        speed = calculateSpeed(distance, duration);
         System.out.println("Running exercise logged: Distance = " + distance + " km, Speed = " + speed + " km/h");
 
 
