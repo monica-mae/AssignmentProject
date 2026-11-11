@@ -14,10 +14,8 @@ public class User {
         String option = Main.checkUserOption(signInOptions);
 
         if (option.equals("1")) {
-            System.out.println("Sign into existing account selected.");
             signIn();
         } else if (option.equals("2")) {
-            System.out.println("Create new account selected.");
             createAccount();
         }
     }
@@ -27,6 +25,12 @@ public class User {
     }
 
     public void createAccount(){
+        System.out.println("Create new account selected."); 
+        System.out.println("Please enter your email address");
+        String email = scanner.nextLine();
+
+        
+
         
     }
 }
