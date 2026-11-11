@@ -17,4 +17,6 @@ public class RunningTest {
         double speed = running.calculateSpeed(distance, duration);
         assertEquals(10.0, speed, 0.001);
     }
+
+    //Erronious test to check that 
 }
