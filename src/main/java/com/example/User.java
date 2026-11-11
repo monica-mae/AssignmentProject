@@ -1,6 +1,7 @@
 package com.example;
 import java.util.HashMap;
 import java.util.Scanner;
+import java.io.IOException;
 
 public class User {
     Scanner scanner = new Scanner(System.in);
@@ -24,11 +25,22 @@ public class User {
 
     }
 
-    public void createAccount(){
+    public void createAccount() {
         System.out.println("Create new account selected."); 
+        System.out.println("Please enter your name");
+        String name = scanner.nextLine();
+
         System.out.println("Please enter your email address");
         String email = scanner.nextLine();
 
+        UserJsonWriter userJsonWriter = new UserJsonWriter();
+        UserJsonReader userJsonReader = new UserJsonReader();
+        try{
+            userJsonWriter.jsonWriter(name, email);
+        }
+        catch(IOException e){
+            System.out.println("Error adding user: " + e);
+        }
         
 
         
