@@ -7,6 +7,12 @@ public class Running extends Exercise {
     private double distance;
     private double speed;
 
+    public void getData(){
+        date = getDate();
+        duration = Duration.ofMinutes(getDuration());
+        logRunningExercise(duration);
+    }
+
     public double calculateSpeed(double distance, Duration duration){
         return distance / duration.toMinutes() * 60; // Calculate speed in km/h
     }
