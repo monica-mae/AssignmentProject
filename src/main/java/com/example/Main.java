@@ -21,8 +21,14 @@ public class Main{
         switch (option) {
             case 1:
                 System.out.println("Option 1 selected.");
-                Exercise exercise = new Exercise();
-                exercise.logExercise();
+                // Exercise exercise = new Exercise();
+                // exercise.logExercise();
+                String exerciseType = chooseExerciseType();
+                if (exerciseType.equals("Running")) {
+                    Running running = new Running();
+                    running.getData();
+                }
+
                 break;
             case 2:
                 System.out.println("Option 2 selected.");
@@ -31,6 +37,21 @@ public class Main{
                 System.out.println(userOption);
                 System.out.println("Invalid option.");
         }
+    }
+
+    //function to choose the type of exercise to log
+    public static String chooseExerciseType() {
+        // Boolean firstAttempt = true;
+        HashMap<String, String> exerciseTypes = new HashMap<>();
+        exerciseTypes.put("1", "Running");
+        exerciseTypes.put("2", "Swimming");
+
+        System.out.println("What type of exercise would you like to log?");
+
+        String exerciseType = checkUserOption(exerciseTypes);
+        System.out.println("Exercise type selected: " + exerciseType);
+
+        return exerciseTypes.get(exerciseType);
     }
 
     // Function to check for user option 
@@ -58,4 +79,5 @@ public class Main{
 
         return option;
     }
+
 }
