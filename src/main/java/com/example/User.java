@@ -1,4 +1,5 @@
 package com.example;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Scanner;
 import java.util.regex.Pattern;
@@ -7,7 +8,8 @@ import java.io.IOException;
 public class User {
     Scanner scanner = new Scanner(System.in);
 
-    public void signUp() {
+    public UserAccount signUp() {
+        UserAccount userAccount;
         System.out.println("Please select an option to sign in");
 
         HashMap<String, String> signInOptions = new HashMap<>();
@@ -16,17 +18,40 @@ public class User {
         String option = Main.checkUserOption(signInOptions);
 
         if (option.equals("1")) {
-            signIn();
-        } else if (option.equals("2")) {
-            createAccount();
+            userAccount = signIn();
+        } else {
+            userAccount = createAccount();
         }
+
+        return userAccount;
     }
 
-    public void signIn(){
+    public UserAccount signIn(){
+        String email = getUserEmail();
+        System.out.println("Enter your password");
+        String inputtedPassword = scanner.nextLine();
+        ArrayList<String> user = new ArrayList<String>();
+
+        UserJsonReader userJsonReader = new UserJsonReader();
+        user = userJsonReader.findUser(email);
+        if (user.size()==0){
+            System.out.println("Account with this email has not been found, create an account");
+            return signUp();
+        }
+        else{
+            if (user.get(2).equals(inputtedPassword)) {
+                UserAccount userAccount = new UserAccount(user.get(1), email, user.get(2));
+                return userAccount;
+            }
+            else{
+                System.out.println("Invalid email or password");
+                return signUp();
+            }
+        }
 
     }
 
-    public void createAccount() {
+    public UserAccount createAccount() {
         System.out.println("Create new account selected."); 
         String name = getUserName();
         String email = getUserEmail();
@@ -37,20 +62,22 @@ public class User {
         UserJsonReader userJsonReader = new UserJsonReader();
 
         //Checks if account with this email already exists
-        if (userJsonReader.findUser(email).length()==0){
+        if (userJsonReader.findUser(email).size()==0){
             //If no account is found, then new account is created
             try{
-                userJsonWriter.jsonWriter(name, email, password);
+                UserAccount userAccount = userJsonWriter.jsonWriter(name, email, password);
                 System.out.println("Account created, welcome " + name);
+                return userAccount;
             }
             catch(IOException e){
                 System.out.println("Error adding user: " + e);
+                return signUp();
             }
         }
         //If account found with matching email, sends user back to start
         else{
             System.out.println("An account with this email already exists");
-            signUp();
+            return signUp();
         }
         
     }

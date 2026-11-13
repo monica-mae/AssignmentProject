@@ -6,7 +6,7 @@ public class Main{
 
     public static void main(String[] args) {
         User user = new User();
-        user.signUp();
+        UserAccount currentUser = user.signUp();
 
         System.out.println("What would you like to do?");
         String userOption = checkUserOption(new HashMap<String, String>() {
