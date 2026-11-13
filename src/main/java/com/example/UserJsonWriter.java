@@ -12,13 +12,14 @@ public class UserJsonWriter {
     UserJsonReader userJsonReader = new UserJsonReader();
 
     //Adds new user to User.json
-    public void jsonWriter(String name, String email) throws IOException{
+    public void jsonWriter(String name, String email, String password) throws IOException{
+        System.out.println(password);
         ObjectMapper objectMapper = new ObjectMapper();
         //ArrayNode to store all user info
         ArrayNode users = objectMapper.createArrayNode();
 
         //Uses user input of name and email and create a new userAccount
-        UserAccount userAccount = new UserAccount(name, email);
+        UserAccount userAccount = new UserAccount(name, email, password);
         //Converts the userAccount to an ObjectNode
         ObjectNode user = objectMapper.convertValue(userAccount, ObjectNode.class);
 

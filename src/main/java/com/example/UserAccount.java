@@ -3,10 +3,12 @@ package com.example;
 public class UserAccount {
     String name;
     String email;
+    private String password;
 
-    public UserAccount(String name, String email) {
+    public UserAccount(String name, String email, String password) {
         this.name = name;
         this.email = email;
+        this.password = password;
     }
 
     public String getName(){
@@ -16,4 +18,10 @@ public class UserAccount {
     public String getEmail(){
         return email;
     }
+
+    public String getPassword(){
+        return password;
+    }
+
+
 }

@@ -18,7 +18,9 @@ public class UserJsonReader {
     public String findUser(String email){
         try{
             JsonNode json = jsonReader();
-
+            if (json.isEmpty()){
+                return "";
+            }
             for (var user : json.get("Users")){
                 String userEmail = user.get("email").toString();
                 if(userEmail.replace("\"", "").equals(email)){
