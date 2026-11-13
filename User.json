@@ -1,1 +1,16 @@
-{"Users":[{"name":"a","email":"a"},{"name":"b","email":"b"},{"name":"c","email":"c"}]}
+{
+    "Users": [
+        {
+            "name": "a",
+            "email": "a"
+        },
+        {
+            "name": "b",
+            "email": "b"
+        },
+        {
+            "name": "c",
+            "email": "c"
+        }
+    ]
+}

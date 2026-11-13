@@ -12,7 +12,7 @@ public class Running extends Exercise {
     }
 
     public void logRunningExercise(Duration duration) {
-        Exercise exercise = new Exercise();
+        // Exercise exercise = new Exercise();
         Scanner scanner = new Scanner(System.in);
 
         System.out.println("Enter the distance (in kilometers):");
