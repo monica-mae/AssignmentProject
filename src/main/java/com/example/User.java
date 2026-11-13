@@ -58,20 +58,31 @@ public class User {
     //Retrieves the name of the user
     public String getUserName(){
         String name;
+        String capitalisedName = "";
         int nameAttemptsCount = 0;
 
         //Asks user to input their name
         do{
             if (nameAttemptsCount != 0) {
-                System.out.println("Invalid name, your name must not include any numbers");
+                System.out.println("Invalid name, your name must not be blank or include any numbers");
             }
 
             System.out.println("Please enter your name");
             name = scanner.nextLine();
             nameAttemptsCount++;
-        } while(name.matches(".*\\d.*")); //Checks if inputted name contains a number, if yes, user will be asked to input name again
+        } while(name.matches(".*\\d.*") || name.isEmpty()); //Checks if inputted name contains a number or is empty, if yes, user will be asked to input name again
 
-        return name;
+        //Sets first letter to capital and rest to lower case
+        String[] names = name.split(" ");
+        for (String nameSlice : names){
+            capitalisedName += Character.toUpperCase(nameSlice.charAt(0));
+            for (int j = 1; j < nameSlice.length(); j++){
+                capitalisedName += Character.toLowerCase(nameSlice.charAt(j));
+            }
+            capitalisedName += " ";
+        }
+        capitalisedName = capitalisedName.substring(0, capitalisedName.length()-1);
+        return capitalisedName;
 
     }
 
@@ -93,7 +104,7 @@ public class User {
              // Checks if email address is valid email format, if not then user is asked to input email again
         } while(!Pattern.compile(emailPattern).matcher(email).matches());
 
-        return email;
+        return email.toLowerCase();
     }
 
     public boolean checkForUpperCase(String password){
