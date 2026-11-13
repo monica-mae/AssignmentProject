@@ -12,7 +12,7 @@ public class UserJsonWriter {
     UserJsonReader userJsonReader = new UserJsonReader();
 
     //Adds new user to User.json
-    public void jsonWriter(String name, String email, String password) throws IOException{
+    public UserAccount jsonWriter(String name, String email, String password) throws IOException{
         System.out.println(password);
         ObjectMapper objectMapper = new ObjectMapper();
         //ArrayNode to store all user info
@@ -41,5 +41,6 @@ public class UserJsonWriter {
         updatedJson.set("Users",users);
         objectMapper.writeValue(new File("User.json"), updatedJson);
 
+        return userAccount;
     }
 }
