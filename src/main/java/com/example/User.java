@@ -30,27 +30,28 @@ public class User {
         System.out.println("Create new account selected."); 
         String name = getUserName();
         String email = getUserEmail();
+        String password = getUserPassword();
 
         
         UserJsonWriter userJsonWriter = new UserJsonWriter();
         UserJsonReader userJsonReader = new UserJsonReader();
+
+        //Checks if account with this email already exists
         if (userJsonReader.findUser(email).length()==0){
+            //If no account is found, then new account is created
             try{
-                userJsonWriter.jsonWriter(name, email);
+                userJsonWriter.jsonWriter(name, email, password);
                 System.out.println("Account created, welcome " + name);
             }
             catch(IOException e){
                 System.out.println("Error adding user: " + e);
             }
         }
+        //If account found with matching email, sends user back to start
         else{
             System.out.println("An account with this email already exists");
             signUp();
         }
-
-
-        
-
         
     }
 
@@ -95,9 +96,45 @@ public class User {
         return email;
     }
 
-    public boolean checkIfUserExists(){
-        UserJsonReader userJsonReader = new UserJsonReader();
+    public boolean checkForUpperCase(String password){
+        boolean upperFound = false;
+        for (int i = 0; i < password.length(); i++){
+            if (Character.isUpperCase(password.charAt(i))){
+                upperFound = true;
+            }
+        }
+        return upperFound;
+    }
 
-        return false;
+    public String getUserPassword(){
+        boolean validPassword = true;
+
+        System.out.println("Create a password");
+        System.out.println("Password must be atleast 8 characters long");
+        System.out.println("Password must contain atleast 1 number");
+        System.out.println("Password must contain atleast 1 upper case");
+        String password = scanner.nextLine(); 
+
+        if (password.length() < 8){
+            validPassword = false;
+            System.out.println("Invalid password length");
+        }
+        else if (!password.matches(".*\\d.*")){
+            validPassword = false;
+            System.out.println("Password does not include a number");
+        }
+        else if (!checkForUpperCase(password)){
+            validPassword = false;
+            System.out.println("Password does not include an uppercase");
+        }
+
+        if (validPassword){
+            return password;
+        }
+        else{
+            return getUserPassword();
+        }
+
+
     }
 }
