@@ -3,10 +3,15 @@ import java.time.Duration;
 import java.util.Date;
 import java.util.Scanner;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+
 public class Exercise {
-    // String exerciseType;
+    private String exerciseType;
     private Date date;
     private Duration duration;
+    private ObjectNode jsonNode;
+
     Scanner scanner = new Scanner(System.in);
 
     public Date getExerciseDate() {
@@ -37,6 +42,24 @@ public class Exercise {
         return (int) duration.toMinutes();
     }
 
+    // //Reads the 
+    // public void readPreviousExercise(){
+
+    // }
+
+    //Logs the exercise to Exercise.json
+    public ObjectNode logExercise(){
+        ExerciseLog exerciseLog = new ExerciseLog();
+
+        ObjectMapper objectMapper = new ObjectMapper();
+        jsonNode = objectMapper.createObjectNode();
+        jsonNode.put("Date", this.date.toString());
+        jsonNode.put("Exercise Type", this.exerciseType);
+        jsonNode.put("Duration", duration.toString());
+
+        return jsonNode;
+    }
+
 
     public Date getDate(){
         return this.date;
@@ -52,6 +75,14 @@ public class Exercise {
 
     public void setDuration(Duration duration){
         this.duration = duration;
+    }
+
+    public void setExerciseType(String exerciseType){
+        this.exerciseType = exerciseType;
+    }
+
+    public ObjectNode getJsonNode(){
+        return jsonNode;
     }
 
 }
