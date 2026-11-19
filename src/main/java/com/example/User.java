@@ -83,10 +83,26 @@ public class User {
         
     }
 
+    //Capitalise first letters of each word in a string
+    public String capitaliseFirstLetter(String s){
+        String capitalisedName = "";
+
+        String[] names = s.split(" ");
+        for (String nameSlice : names){
+            capitalisedName += Character.toUpperCase(nameSlice.charAt(0));
+            for (int j = 1; j < nameSlice.length(); j++){
+                capitalisedName += Character.toLowerCase(nameSlice.charAt(j));
+            }
+            capitalisedName += " ";
+        }
+        capitalisedName = capitalisedName.substring(0, capitalisedName.length()-1);
+        return capitalisedName;
+    }
+
+
     //Retrieves the name of the user
     public String getUserName(){
         String name;
-        String capitalisedName = "";
         int nameAttemptsCount = 0;
 
         //Asks user to input their name
@@ -100,18 +116,7 @@ public class User {
             nameAttemptsCount++;
         } while(name.matches(".*\\d.*") || name.replace(" ", "").isEmpty()); //Checks if inputted name contains a number or is empty, if yes, user will be asked to input name again
 
-        //Sets first letter to capital and rest to lower case
-        String[] names = name.split(" ");
-        for (String nameSlice : names){
-            capitalisedName += Character.toUpperCase(nameSlice.charAt(0));
-            for (int j = 1; j < nameSlice.length(); j++){
-                capitalisedName += Character.toLowerCase(nameSlice.charAt(j));
-            }
-            capitalisedName += " ";
-        }
-        capitalisedName = capitalisedName.substring(0, capitalisedName.length()-1);
-        return capitalisedName;
-
+        return capitaliseFirstLetter(name);
     }
 
     //Retrieves user's email address
