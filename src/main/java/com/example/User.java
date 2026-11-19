@@ -98,7 +98,7 @@ public class User {
             System.out.println("Please enter your name");
             name = scanner.nextLine();
             nameAttemptsCount++;
-        } while(name.matches(".*\\d.*") || name.isEmpty()); //Checks if inputted name contains a number or is empty, if yes, user will be asked to input name again
+        } while(name.matches(".*\\d.*") || name.replace(" ", "").isEmpty()); //Checks if inputted name contains a number or is empty, if yes, user will be asked to input name again
 
         //Sets first letter to capital and rest to lower case
         String[] names = name.split(" ");
