@@ -18,7 +18,7 @@ public class UserJsonReader {
     }
 
     public ArrayList<String> findUser(String email){
-        ArrayList userInfo = new ArrayList<>();
+        ArrayList<String> userInfo = new ArrayList<>();
         try{
             JsonNode json = jsonReader();
             if (json.isEmpty()){
@@ -27,21 +27,14 @@ public class UserJsonReader {
             for (var user : json.get("Users")){
                 String userEmail = user.get("email").toString();
                 if(userEmail.replace("\"", "").equals(email)){
-                    // System.out.println(userEmail.replace("\"", ""));
-                    // System.out.println(user.get("name").toString().replace("\"", ""));
-                    // System.out.println(user.get("password").toString().replace("\"", ""));
                     userInfo.add(userEmail.replace("\"", ""));
                     userInfo.add(user.get("name").toString().replace("\"", ""));
                     userInfo.add(user.get("password").toString().replace("\"", ""));
-                    // userInfo.add(user.get("name").replace("\"", ""));
-                    // return user.toString();
                     return userInfo;
                 }
             
             }
-
             return userInfo;
-
         }
         catch(IOException e){
             return userInfo;

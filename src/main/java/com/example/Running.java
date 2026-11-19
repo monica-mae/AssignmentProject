@@ -1,6 +1,9 @@
 package com.example;
 import java.time.Duration;
 import java.util.Scanner;
+
+import com.fasterxml.jackson.databind.node.ObjectNode;
+
 import java.util.Date;
 
 public class Running extends Exercise {
@@ -9,6 +12,8 @@ public class Running extends Exercise {
     private double speed;
 
     public void getData(){
+        this.setExerciseType("Running");
+
         Date inputtedDate = getExerciseDate();
         this.setDate(inputtedDate);
 
@@ -30,9 +35,23 @@ public class Running extends Exercise {
 
         speed = calculateSpeed(distance, duration);
         System.out.println("Running exercise logged: Distance = " + distance + " km, Speed = " + speed + " km/h");
+        ObjectNode json = logExercise();
+        ExerciseLog exerciseLog = new ExerciseLog();
+        exerciseLog.setJsonNode(json);
+        exerciseLog.logJson();
 
 
         // Additional code to log running exercise details can be added here
         // System.out.println("Running exercise logged: Distance = " + distance + " km, Speed = " + speed + " km/h");
     }
+
+    @Override
+    public ObjectNode logExercise() {
+        ObjectNode jsonNode = super.logExercise();
+        jsonNode.put("distance", String.valueOf(distance));
+        jsonNode.put("Speed",String.valueOf(speed));
+        System.out.println(jsonNode);
+        return jsonNode;
+    }
+
 }
