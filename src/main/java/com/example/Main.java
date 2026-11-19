@@ -5,11 +5,12 @@ import java.util.Scanner;
 public class Main{
 
     public static void main(String[] args) {
+        Main main = new Main();
         User user = new User();
         UserAccount currentUser = user.signUp();
 
         System.out.println("What would you like to do?");
-        String userOption = checkUserOption(new HashMap<String, String>() {
+        String userOption = main.checkUserOption(new HashMap<String, String>() {
             {
                 put("1", "Log new exercise");
                 put("2" , "View exercise history");
@@ -23,7 +24,7 @@ public class Main{
                 System.out.println("Option 1 selected.");
                 // Exercise exercise = new Exercise();
                 // exercise.logExercise();
-                String exerciseType = chooseExerciseType();
+                String exerciseType = main.chooseExerciseType();
                 if (exerciseType.equals("Running")) {
                     Running running = new Running();
                     running.getData();
@@ -40,7 +41,7 @@ public class Main{
     }
 
     //function to choose the type of exercise to log
-    public static String chooseExerciseType() {
+    public String chooseExerciseType() {
         // Boolean firstAttempt = true;
         HashMap<String, String> exerciseTypes = new HashMap<>();
         exerciseTypes.put("1", "Running");
@@ -48,14 +49,14 @@ public class Main{
 
         System.out.println("What type of exercise would you like to log?");
 
-        String exerciseType = checkUserOption(exerciseTypes);
+        String exerciseType = this.checkUserOption(exerciseTypes);
         System.out.println("Exercise type selected: " + exerciseType);
 
         return exerciseTypes.get(exerciseType);
     }
 
     // Function to check for user option 
-    public static String checkUserOption(HashMap<String, String> options) 
+    public String checkUserOption(HashMap<String, String> options) 
     {
 
         Scanner scanner = new Scanner(System.in);
