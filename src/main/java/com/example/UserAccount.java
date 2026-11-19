@@ -1,8 +1,8 @@
 package com.example;
 
 public class UserAccount {
-    String name;
-    String email;
+    private String name;
+    private String email;
     private String password;
 
     public UserAccount(String name, String email, String password) {

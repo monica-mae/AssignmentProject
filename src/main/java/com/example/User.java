@@ -6,6 +6,7 @@ import java.util.regex.Pattern;
 import java.io.IOException;
 
 public class User {
+    Main main = new Main();
     Scanner scanner = new Scanner(System.in);
 
     public UserAccount signUp() {
@@ -15,7 +16,7 @@ public class User {
         HashMap<String, String> signInOptions = new HashMap<>();
         signInOptions.put("1", "Sign into existing account");
         signInOptions.put("2", "Create new account");
-        String option = Main.checkUserOption(signInOptions);
+        String option = main.checkUserOption(signInOptions);
 
         if (option.equals("1")) {
             userAccount = signIn();

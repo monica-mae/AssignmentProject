@@ -1,6 +1,7 @@
 package com.example;
 import java.time.Duration;
 import java.util.Scanner;
+import java.util.Date;
 
 public class Running extends Exercise {
     // Additional attributes and methods specific to running can be added here
@@ -8,9 +9,12 @@ public class Running extends Exercise {
     private double speed;
 
     public void getData(){
-        date = getDate();
-        duration = Duration.ofMinutes(getDuration());
-        logRunningExercise(duration);
+        Date inputtedDate = getExerciseDate();
+        this.setDate(inputtedDate);
+
+        Duration inputtedDuration = Duration.ofMinutes(getExerciseDuration());
+        this.setDuration(inputtedDuration);
+        logRunningExercise(this.getDuration());
     }
 
     public double calculateSpeed(double distance, Duration duration){
