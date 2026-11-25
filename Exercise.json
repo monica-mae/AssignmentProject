@@ -5,7 +5,7 @@
             "Exercise Type": "Running",
             "Duration": "PT30M",
             "distance": "5.0",
-            "Speed": "10.0",
+            "Speed": "10.0 km/h",
             "UserEmail": "sarah@example.com"
         },
         {
@@ -13,8 +13,75 @@
             "Exercise Type": "Running",
             "Duration": "PT40M",
             "distance": "4.0",
-            "Speed": "6.0",
+            "Speed": "6.0 km/h",
             "UserEmail": "sophie@example.com"
+        },
+        {
+            "Date": "Wed Nov 11 00:00:00 GMT 2026",
+            "Exercise Type": "Running",
+            "Duration": "PT30M",
+            "distance": "5.0",
+            "Speed": "10.0 km/h",
+            "UserEmail": "sarah@example.com"
+        },
+        {
+            "Date": "Thu Nov 12 00:00:00 GMT 2026",
+            "Exercise Type": "Running",
+            "Duration": "PT40M",
+            "distance": "5.0",
+            "Speed": "7.5 km/h",
+            "UserEmail": "sarah@example.com"
+        },
+        {
+            "Date": "Fri Nov 13 00:00:00 GMT 2026",
+            "Exercise Type": "Running",
+            "Duration": "PT30M",
+            "distance": "4.0",
+            "Speed": "8.0 km/h",
+            "UserEmail": "sarah@example.com"
+        },
+        {
+            "Date": "Fri Nov 13 00:00:00 GMT 2026",
+            "Exercise Type": "Swimming",
+            "Duration": "PT40M",
+            "pool length": "32.0",
+            "number of laps": "3.0",
+            "Speed": "144.0 ft/hr",
+            "UserEmail": "sarah@example.com"
+        },
+        {
+            "Date": "Mon Nov 23 00:00:00 GMT 2026",
+            "Exercise Type": "Running",
+            "Duration": "PT30M",
+            "distance": "5.0",
+            "Speed": "10.0 km/h",
+            "UserEmail": "sarah@example.com"
+        },
+        {
+            "Date": "Wed Nov 11 00:00:00 GMT 2026",
+            "Exercise Type": "Swimming",
+            "Duration": "PT30M",
+            "pool length": "30.0",
+            "number of laps": "2.0",
+            "Speed": "120.0 ft/hr",
+            "UserEmail": "sarah@example.com"
+        },
+        {
+            "Date": "Thu Jan 01 00:00:00 GMT 2026",
+            "Exercise Type": "Running",
+            "Duration": "PT30M",
+            "distance": "5.0",
+            "Speed": "10.0 km/h",
+            "UserEmail": "sarah@example.com"
+        },
+        {
+            "Date": "Mon Feb 02 00:00:00 GMT 2026",
+            "Exercise Type": "Swimming",
+            "Duration": "PT1H",
+            "pool length": "32.0",
+            "number of laps": "3.0",
+            "Speed": "96.0 ft/hr",
+            "UserEmail": "sarah@example.com"
         }
     ]
 }

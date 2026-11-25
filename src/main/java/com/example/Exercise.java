@@ -14,6 +14,32 @@ public class Exercise {
 
     Scanner scanner = new Scanner(System.in);
 
+
+    public Date getDate(){
+        return this.date;
+    }
+
+    public void setDate(Date date){
+        this.date = date;
+    }
+
+    public Duration getDuration(){
+        return this.duration;
+    }
+
+    public void setDuration(Duration duration){
+        this.duration = duration;
+    }
+
+    public void setExerciseType(String exerciseType){
+        this.exerciseType = exerciseType;
+    }
+
+    public ObjectNode getJsonNode(){
+        return jsonNode;
+    }
+
+
     public Date getExerciseDate() {
         
         System.out.println("Please enter the date of the exercise (YYYY/MM/DD):");
@@ -42,6 +68,11 @@ public class Exercise {
         return (int) duration.toMinutes();
     }
 
+    public void retrieveInfo(){
+        this.date = getExerciseDate();
+        this.duration = Duration.ofMinutes(getExerciseDuration());
+    }
+
     // //Reads the 
     // public void readPreviousExercise(){
 
@@ -60,29 +91,10 @@ public class Exercise {
         return jsonNode;
     }
 
-
-    public Date getDate(){
-        return this.date;
+    public double calculateSpeed(double distance, Duration duration){
+        return distance / duration.toMinutes() * 60; // Calculate speed in km/h
     }
 
-    public void setDate(Date date){
-        this.date = date;
-    }
 
-    public Duration getDuration(){
-        return this.duration;
-    }
-
-    public void setDuration(Duration duration){
-        this.duration = duration;
-    }
-
-    public void setExerciseType(String exerciseType){
-        this.exerciseType = exerciseType;
-    }
-
-    public ObjectNode getJsonNode(){
-        return jsonNode;
-    }
 
 }

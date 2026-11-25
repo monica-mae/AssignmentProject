@@ -9,6 +9,8 @@ public class Main{
         User user = new User();
         UserAccount currentUser = user.signUp();
 
+        // UserAccount currentUser = new UserAccount("sarah","sarah@example.com","password");
+
         System.out.println("What would you like to do?");
         String userOption = main.checkUserOption(new HashMap<String, String>() {
             {
@@ -27,7 +29,12 @@ public class Main{
                 String exerciseType = main.chooseExerciseType();
                 if (exerciseType.equals("Running")) {
                     Running running = new Running(currentUser);
-                    running.getData();
+                    // running.getData();
+                    running.logRunning();
+                }
+                else if (exerciseType.equals("Swimming")){
+                    Swimming swimming = new Swimming(currentUser);
+                    swimming.logSwimming();
                 }
 
                 break;
