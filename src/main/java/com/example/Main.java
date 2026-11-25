@@ -6,10 +6,10 @@ public class Main{
 
     public static void main(String[] args) {
         Main main = new Main();
-        User user = new User();
-        UserAccount currentUser = user.signUp();
+        // User user = new User();
+        // UserAccount currentUser = user.signUp();
 
-        // UserAccount currentUser = new UserAccount("sarah","sarah@example.com","password");
+        UserAccount currentUser = new UserAccount("sarah","sarah@example.com","password");
 
         System.out.println("What would you like to do?");
         String userOption = main.checkUserOption(new HashMap<String, String>() {
@@ -36,6 +36,10 @@ public class Main{
                     Swimming swimming = new Swimming(currentUser);
                     swimming.logSwimming();
                 }
+                else if (exerciseType.equals("Weight lifting")){
+                    WeightLifting weightLifting = new WeightLifting(currentUser);
+                    weightLifting.logWeightLifting();
+                }
 
                 break;
             case 2:
@@ -53,6 +57,7 @@ public class Main{
         HashMap<String, String> exerciseTypes = new HashMap<>();
         exerciseTypes.put("1", "Running");
         exerciseTypes.put("2", "Swimming");
+        exerciseTypes.put("3", "Weight lifting");
 
         System.out.println("What type of exercise would you like to log?");
 

@@ -82,6 +82,26 @@
             "number of laps": "3.0",
             "Speed": "96.0 ft/hr",
             "UserEmail": "sarah@example.com"
+        },
+        {
+            "Date": "Fri Nov 13 00:00:00 GMT 2026",
+            "Exercise Type": null,
+            "Duration": "PT30M",
+            "Name": "squats",
+            "Weight": "10.0 kg",
+            "sets": "3",
+            "reps/set": "[10, 12, 8]",
+            "UserEmail": "sarah@example.com"
+        },
+        {
+            "Date": "Wed Nov 11 00:00:00 GMT 2026",
+            "Exercise Type": null,
+            "Duration": "PT30M",
+            "Name": "squats",
+            "Weight": "10.0 kg",
+            "sets": "4",
+            "reps/set": "[4, 5, 3, 2]",
+            "UserEmail": "sarah@example.com"
         }
     ]
 }
