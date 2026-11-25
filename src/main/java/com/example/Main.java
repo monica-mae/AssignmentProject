@@ -6,8 +6,8 @@ public class Main{
 
     public static void main(String[] args) {
         Main main = new Main();
-        // User user = new User();
-        // UserAccount currentUser = user.signUp();
+        User user = new User();
+        UserAccount currentUser = user.signUp();
 
         System.out.println("What would you like to do?");
         String userOption = main.checkUserOption(new HashMap<String, String>() {
@@ -26,7 +26,7 @@ public class Main{
                 // exercise.logExercise();
                 String exerciseType = main.chooseExerciseType();
                 if (exerciseType.equals("Running")) {
-                    Running running = new Running();
+                    Running running = new Running(currentUser);
                     running.getData();
                 }
 

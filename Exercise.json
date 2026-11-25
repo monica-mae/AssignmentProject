@@ -1,0 +1,20 @@
+{
+    "Exercise": [
+        {
+            "Date": "Wed Nov 11 00:00:00 GMT 2026",
+            "Exercise Type": "Running",
+            "Duration": "PT30M",
+            "distance": "5.0",
+            "Speed": "10.0",
+            "UserEmail": "sarah@example.com"
+        },
+        {
+            "Date": "Mon Nov 23 00:00:00 GMT 2026",
+            "Exercise Type": "Running",
+            "Duration": "PT40M",
+            "distance": "4.0",
+            "Speed": "6.0",
+            "UserEmail": "sophie@example.com"
+        }
+    ]
+}

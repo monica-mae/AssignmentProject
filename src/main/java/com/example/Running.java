@@ -10,9 +10,15 @@ public class Running extends Exercise {
     // Additional attributes and methods specific to running can be added here
     private double distance;
     private double speed;
+    private UserAccount user;
+
+    public Running(UserAccount user){
+        this.user = user;
+    }
 
     public void getData(){
         this.setExerciseType("Running");
+        
 
         Date inputtedDate = getExerciseDate();
         this.setDate(inputtedDate);
@@ -50,6 +56,7 @@ public class Running extends Exercise {
         ObjectNode jsonNode = super.logExercise();
         jsonNode.put("distance", String.valueOf(distance));
         jsonNode.put("Speed",String.valueOf(speed));
+        jsonNode.put("UserEmail",user.getEmail());
         System.out.println(jsonNode);
         return jsonNode;
     }

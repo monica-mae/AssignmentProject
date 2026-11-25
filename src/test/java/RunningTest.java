@@ -2,10 +2,12 @@ import org.junit.Test;
 import static org.junit.Assert.assertEquals;
 
 import java.time.Duration;
+import com.example.UserAccount;
 import com.example.Running;
 
 public class RunningTest {
-    Running running = new Running();
+    UserAccount testUser = new UserAccount("Jane", "jane@example.com","Password1234");
+    Running running = new Running(testUser);
     Duration duration;
     Double distance;
 
