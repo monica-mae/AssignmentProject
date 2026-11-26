@@ -1,5 +1,6 @@
 package com.example;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.Scanner;
 
@@ -73,11 +74,6 @@ public class Exercise {
         this.duration = Duration.ofMinutes(getExerciseDuration());
     }
 
-    // //Reads the 
-    // public void readPreviousExercise(){
-
-    // }
-
     //Logs the exercise to Exercise.json
     public ObjectNode logExercise(){
         ExerciseLog exerciseLog = new ExerciseLog();
@@ -86,7 +82,7 @@ public class Exercise {
         jsonNode = objectMapper.createObjectNode();
         jsonNode.put("Date", this.date.toString());
         jsonNode.put("Exercise Type", this.exerciseType);
-        jsonNode.put("Duration", duration.toString());
+        jsonNode.put("Duration", String.valueOf(duration.toMinutes()));
 
         return jsonNode;
     }
@@ -94,7 +90,5 @@ public class Exercise {
     public double calculateSpeed(double distance, Duration duration){
         return distance / duration.toMinutes() * 60; // Calculate speed in km/h
     }
-
-
 
 }

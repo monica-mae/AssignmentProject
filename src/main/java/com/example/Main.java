@@ -44,6 +44,8 @@ public class Main{
                 break;
             case 2:
                 System.out.println("Option 2 selected.");
+                ExerciseHistory exerciseHistory = new ExerciseHistory(currentUser);
+                exerciseHistory.getUserHistory();
                 break;
             default:
                 System.out.println(userOption);

@@ -5,6 +5,7 @@ import java.util.Scanner;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
+import java.util.ArrayList;
 import java.util.Date;
 
 public class Running extends Exercise {
@@ -16,6 +17,23 @@ public class Running extends Exercise {
         this.user = user;
     }
 
+    public Running(Date date, Duration duration, double distance, double speed){
+        setDate(date);
+        setDuration(duration);
+        this.distance = distance;
+        this.speed = speed;
+    }
+
+
+    public double getDistance(){
+        return this.distance;
+    }
+
+    public double getSpeed(){
+        return this.speed;
+    }
+
+    
 
     public void logRunning(){
         setExerciseType("Running");
@@ -41,11 +59,17 @@ public class Running extends Exercise {
     @Override
     public ObjectNode logExercise() {
         ObjectNode jsonNode = super.logExercise();
-        jsonNode.put("distance", String.valueOf(distance));
+        jsonNode.put("Distance", String.valueOf(distance));
         jsonNode.put("Speed",String.valueOf(speed)+" km/h");
         jsonNode.put("UserEmail",user.getEmail());
         System.out.println(jsonNode);
         return jsonNode;
+    }
+
+    public void outputHistory(ArrayList<String> history){
+        for (int i = 0; i < history.size(); i++){
+            System.out.println(i+1 + ". Date - " + history.get(i));
+        }
     }
 
 }

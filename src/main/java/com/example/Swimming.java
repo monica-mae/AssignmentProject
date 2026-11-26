@@ -1,5 +1,7 @@
 package com.example;
 import java.util.Scanner;
+import java.util.Date;
+import java.time.Duration;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
@@ -12,6 +14,14 @@ public class Swimming extends Exercise{
 
     public Swimming(UserAccount user) {
         this.user = user;
+    }
+
+    public Swimming(Date date, Duration duration, double poolLength, double laps, double speed){
+        setDate(date);
+        setDuration(duration);
+        this.poolLength = poolLength;
+        this.laps = laps;
+        this.speed = speed;
     }
 
     public void setPoolLength(double length){
@@ -28,6 +38,10 @@ public class Swimming extends Exercise{
 
     public double getLaps(){
         return this.laps;
+    }
+
+    public double getSpeed(){
+        return this.speed;
     }
 
     public double getLengthInput(){

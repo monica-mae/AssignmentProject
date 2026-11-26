@@ -1,7 +1,8 @@
 package com.example;
-
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.util.Date;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
@@ -15,6 +16,15 @@ public class WeightLifting extends Exercise{
 
     public WeightLifting(UserAccount user){
         this.user = user;
+    }
+
+    public WeightLifting(Date date, Duration duration, String exerciseName, int sets, ArrayList<Integer> reps, double weight){
+        setDate(date);
+        setDuration(duration);
+        this.exerciseName = exerciseName;
+        this.sets = sets;
+        this.reps = reps;
+        this.weight = weight;
     }
 
     public String getExerciseName(){
@@ -128,6 +138,7 @@ public class WeightLifting extends Exercise{
     }
 
     public void logWeightLifting(){
+        setExerciseType("Weight Lifting");
         retrieveInfo();
         getUserInputs();
         
@@ -143,8 +154,8 @@ public class WeightLifting extends Exercise{
         ObjectNode jsonNode = super.logExercise();
         jsonNode.put("Name", exerciseName);
         jsonNode.put("Weight",String.valueOf(weight)+" kg");
-        jsonNode.put("sets",String.valueOf(sets));
-        jsonNode.put("reps/set",String.valueOf(reps));
+        jsonNode.put("Sets",String.valueOf(sets));
+        jsonNode.put("Reps/set",String.valueOf(reps));
         jsonNode.put("UserEmail",user.getEmail());
         System.out.println(jsonNode);
         return jsonNode;
