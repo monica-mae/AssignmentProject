@@ -62,7 +62,8 @@ public abstract class Exercise {
         System.out.println("Please enter the duration of the exercise in minutes:");
 
         try {
-            _duration = Duration.ofMinutes(scanner.nextInt());
+            int minutes = Integer.parseInt(scanner.nextLine());
+            _duration = Duration.ofMinutes(minutes);
         } catch (Exception e) { 
             System.out.println("Invalid input. Please enter a valid number of minutes.");
             getExerciseDuration(); //Restarts the process if an invalid number of minutes has been inputted

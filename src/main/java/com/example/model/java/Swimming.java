@@ -3,6 +3,7 @@ import java.util.Scanner;
 import java.util.Date;
 import java.time.Duration;
 
+import com.example.storage.java.ExerciseLog;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
 public class Swimming extends Exercise implements Speed{

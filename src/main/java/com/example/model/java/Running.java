@@ -2,6 +2,7 @@ package com.example.model.java;
 import java.time.Duration;
 import java.util.Scanner;
 
+import com.example.storage.java.ExerciseLog;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
 import java.util.Date;
