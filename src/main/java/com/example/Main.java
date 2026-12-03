@@ -79,19 +79,23 @@ public class Main{
         Boolean firstAttempt = true;
         String option;
 
+
         do {
             if (!firstAttempt) {
                 System.out.println("Invalid input. Please enter a valid option.");
             }
 
+            //Outputs all options
             for (String key : options.keySet()) {
                 System.out.println(key + ") " + options.get(key));
             }
+            //Takes input from user
             option = scanner.nextLine();
+            //Sets firstAttempt to false, so the next time the code block runs, an error message shows
             firstAttempt = false;
 
         }
-        while(!options.containsKey(option));
+        while(!options.containsKey(option)); //If user enters a value that is not found in the hashMap, then the code will run again
 
         return option;
     }
