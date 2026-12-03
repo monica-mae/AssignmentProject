@@ -45,11 +45,24 @@ public class Running extends Exercise implements Speed{
         return distance / duration.toMinutes() * 60; 
     }
 
+    public double getDistanceInput(){
+        String distanceInput = "";
+        boolean firstAttempt = true;
+        do{
+            if (!firstAttempt){
+                System.out.println("Invalid distance, you must enter a number");
+            } 
+            System.out.println("Enter the distance (in kilometers):");
+            distanceInput = scanner.nextLine();
+            firstAttempt = false;
+        }while(!checkForDouble(distanceInput));
+        return Double.parseDouble(distanceInput);
+    }
+
     public void logRunningExercise(Duration duration) {
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("Enter the distance (in kilometers):");
-        distance = scanner.nextDouble();
+        distance = getDistanceInput();
 
         speed = calculateSpeed(distance, duration);
         System.out.println("Running exercise logged: Distance = " + distance + " km, Speed = " + speed + " km/h");
