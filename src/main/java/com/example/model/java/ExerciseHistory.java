@@ -13,29 +13,40 @@ import java.util.Locale;
 import java.time.Month;
 
 public class ExerciseHistory {
+    //parameters
     private UserAccount user;
     private ArrayList<Running> runningHistory = new ArrayList<Running>();
     private ArrayList<Swimming> swimmingHistory = new ArrayList<Swimming>();
     private ArrayList<WeightLifting> weightsHistory = new ArrayList<WeightLifting>();
 
-
+    //Constructor
     public ExerciseHistory(UserAccount user){
         this.user = user;
     }
 
+    //Convets a month abbreviation to it's number eg. Nov -> 11
     public int monthToNum(String monthAbbreviation){
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MMM",Locale.ENGLISH);
         Month month = Month.from(formatter.parse(monthAbbreviation));
         return month.getValue();
     }
 
+    //Formats date into Date data type
     public Date formatDate(String dateString){
+
+        //Splits the date string at each space and stores each value into dateArray
         String[] dateArray = dateString.split(" ");
+
+        //Retrieves the day, month and year from the date array
         String day = dateArray[2];
         String month = dateArray[1];
         String year = dateArray[5];
-        Date date = new Date(Integer.parseInt(year),monthToNum(month),Integer.parseInt(day));
-        
+
+        //Creates a new date string, formatting the date correctly
+        String dateString2 = year + "/" + month + "/" + day;
+        //Converts the date string to a Date type
+        Date date = new Date(dateString2);
+
         return date;
     }
 
@@ -54,7 +65,7 @@ public class ExerciseHistory {
         runningHistory.add(running);
     }
 
-    //Pool length, laps, speed
+    //takes info and creates an instance of Swimming and adds to ArrayList
     public void createSwimmingArray(JsonNode log, Date date, Duration duration){
         //gets speed, removes quotation marks and unit and converts to double
         String speedString = log.get("Speed").toString().replace("\"", "").split(" ")[0];
@@ -64,9 +75,11 @@ public class ExerciseHistory {
         String lengthString = log.get("pool length").toString().replace("\"", "");
         Double poolLength = Double.parseDouble(lengthString);
 
+        //gets number of laps, removes quotation marks and converts to double
         String lapsString = log.get("number of laps").toString().replace("\"", "");
         Double laps = Double.parseDouble(lapsString);
 
+        //Creates object of swimming and adds to array list
         Swimming swimming = new Swimming(date,duration,poolLength,laps,speed);
         swimmingHistory.add(swimming);
     }

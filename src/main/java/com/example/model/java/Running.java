@@ -1,6 +1,5 @@
 package com.example.model.java;
 import java.time.Duration;
-import java.util.Scanner;
 
 import com.example.storage.java.ExerciseLog;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -60,10 +59,7 @@ public class Running extends Exercise implements Speed{
     }
 
     public void logRunningExercise(Duration duration) {
-        Scanner scanner = new Scanner(System.in);
-
         distance = getDistanceInput();
-
         speed = calculateSpeed(distance, duration);
         System.out.println("Running exercise logged: Distance = " + distance + " km, Speed = " + speed + " km/h");
         ObjectNode json = logExercise();
