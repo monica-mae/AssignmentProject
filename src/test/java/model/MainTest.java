@@ -1,10 +1,12 @@
+package model;
 import org.junit.Test;
+
+import com.example.model.java.Main;
+
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotEquals;
 import java.io.ByteArrayInputStream;
 import java.util.HashMap;
-
-import com.example.Main;
 
 
 public class MainTest {

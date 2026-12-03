@@ -1,8 +1,9 @@
+package model;
 import org.junit.Test;
 import static org.junit.Assert.assertEquals;
 
-import com.example.UserAccount;
-import com.example.WeightLifting;
+import com.example.model.java.UserAccount;
+import com.example.model.java.WeightLifting;
 
 public class WeightLiftingTest {
     UserAccount testUser = new UserAccount("Jane", "jane@example.com","Password1234");

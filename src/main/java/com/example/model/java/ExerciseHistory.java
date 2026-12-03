@@ -1,4 +1,4 @@
-package com.example;
+package com.example.model.java;
 
 import java.io.IOException;
 import java.time.Duration;
@@ -6,6 +6,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.Date;
+
 import com.fasterxml.jackson.databind.JsonNode;
 import java.util.Locale;
 import java.time.Month;

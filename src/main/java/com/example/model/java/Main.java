@@ -1,4 +1,6 @@
-package com.example;
+package com.example.model.java;
+// import com.example.HelloWorld.Java.HelloWorld;
+
 import java.util.HashMap;
 import java.util.Scanner;
 
@@ -8,10 +10,10 @@ public class Main{
         Main main = new Main();
 
         //Runs sign up function from user and assigns the returned user to currentUser
-        // User user = new User();
-        // UserAccount currentUser = user.signUp();
+        User user = new User();
+        UserAccount currentUser = user.signUp();
 
-        UserAccount currentUser = new UserAccount("sarah","sarah@example.com","password");
+        //UserAccount currentUser = new UserAccount("sarah","sarah@example.com","password");
 
         //Asks user if they would like to log a new exercise or view their exercise history
         System.out.println("What would you like to do?");

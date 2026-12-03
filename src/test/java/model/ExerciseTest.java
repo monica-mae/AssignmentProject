@@ -1,10 +1,14 @@
+package model;
+
+
 import org.junit.Test;
+
+import com.example.model.java.Exercise;
+
 import static org.junit.Assert.assertEquals;
 
 import java.io.ByteArrayInputStream;
 import java.util.Date;
-
-import com.example.Exercise;
 
 public class ExerciseTest {
    @Test 

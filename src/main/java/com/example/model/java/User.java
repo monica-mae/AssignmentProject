@@ -1,9 +1,11 @@
-package com.example;
+package com.example.model.java;
+import com.example.storage.java.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Scanner;
 import java.util.regex.Pattern;
 import java.io.IOException;
+
 
 public class User {
     Main main = new Main();
@@ -60,7 +62,7 @@ public class User {
 
         
         UserJsonWriter userJsonWriter = new UserJsonWriter();
-        UserJsonReader userJsonReader = new UserJsonReader();
+        UserJsonReader userJsonReader = new UserJsonReader ();
 
         //Checks if account with this email already exists
         if (userJsonReader.findUser(email).size()==0){

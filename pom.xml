@@ -24,7 +24,7 @@
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
       <version>4.13.2</version>
-      <scope>test</scope> <!-- Indicates that this dependency is only required for the test phase -->
+      <scope>test</scope>
     </dependency>
     
   </dependencies>
