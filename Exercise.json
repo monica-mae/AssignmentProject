@@ -147,6 +147,33 @@
             "number of laps": "2.0",
             "Speed": "54.0 ft/hr",
             "UserEmail": "sarah@example.com"
+        },
+        {
+            "Date": "Fri Nov 20 00:00:00 GMT 2026",
+            "Exercise Type": "Running",
+            "Duration": "30",
+            "Distance": "5.0",
+            "Speed": "10.0 km/h",
+            "UserEmail": "sarah@example.com"
+        },
+        {
+            "Date": "Fri Nov 20 00:00:00 GMT 2026",
+            "Exercise Type": "Swimming",
+            "Duration": "3",
+            "pool length": "32.0",
+            "number of laps": "5.0",
+            "Speed": "3200.0 ft/hr",
+            "UserEmail": "sarah@example.com"
+        },
+        {
+            "Date": "Fri Nov 20 00:00:00 GMT 2026",
+            "Exercise Type": "Weight Lifting",
+            "Duration": "30",
+            "Name": "bench press",
+            "Weight": "50.0 kg",
+            "Sets": "3",
+            "Reps/set": "[10, 12, 8]",
+            "UserEmail": "sarah@example.com"
         }
     ]
 }

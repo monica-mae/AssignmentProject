@@ -1,94 +1,90 @@
 package com.example;
 import java.time.Duration;
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.Scanner;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
-public class Exercise {
-    private String exerciseType;
-    private Date date;
-    private Duration duration;
-    private ObjectNode jsonNode;
+public abstract class Exercise {
+    //Parameters
+    private String _exerciseType;
+    private Date _date;
+    private Duration _duration;
+    private ObjectNode _jsonNode;
 
     Scanner scanner = new Scanner(System.in);
 
-
+    //Getters and setters
     public Date getDate(){
-        return this.date;
+        return this._date;
     }
 
     public void setDate(Date date){
-        this.date = date;
+        this._date = date;
     }
 
     public Duration getDuration(){
-        return this.duration;
+        return this._duration;
     }
 
     public void setDuration(Duration duration){
-        this.duration = duration;
+        this._duration = duration;
     }
 
     public void setExerciseType(String exerciseType){
-        this.exerciseType = exerciseType;
+        this._exerciseType = exerciseType;
     }
 
     public ObjectNode getJsonNode(){
-        return jsonNode;
+        return _jsonNode;
     }
 
-
+    //Asks user to input the date of the exercise 
     public Date getExerciseDate() {
         
         System.out.println("Please enter the date of the exercise (YYYY/MM/DD):");
 
         try{
-            date = new Date(scanner.nextLine());
-            System.out.println(date); 
+            _date = new Date(scanner.nextLine());
+            System.out.println(_date); 
             }
         catch (Exception e) {
             System.out.println("Invalid date format. Please enter the date in YYYY/MM/DD format.");
-            getExerciseDate(); // Restart the process
+            getExerciseDate(); //Restarts the process if an invalid date has been inputted
         }
 
-        return date;
+        return _date;
     }
 
+    //Asks user to input the duration of the exercise
     public int getExerciseDuration() {
         System.out.println("Please enter the duration of the exercise in minutes:");
 
         try {
-            duration = Duration.ofMinutes(scanner.nextInt());
-        } catch (Exception e) {
+            _duration = Duration.ofMinutes(scanner.nextInt());
+        } catch (Exception e) { 
             System.out.println("Invalid input. Please enter a valid number of minutes.");
-            getExerciseDuration(); // Restart the process
+            getExerciseDuration(); //Restarts the process if an invalid number of minutes has been inputted
         }
-        return (int) duration.toMinutes();
+        return (int) _duration.toMinutes();
     }
 
+    //Gets date and exercise duration
     public void retrieveInfo(){
-        this.date = getExerciseDate();
-        this.duration = Duration.ofMinutes(getExerciseDuration());
+        this._date = getExerciseDate();
+        this._duration = Duration.ofMinutes(getExerciseDuration());
     }
 
-    //Logs the exercise to Exercise.json
+    //Creates a JSON node of the inputted exercise to be logged into Exercise.json
     public ObjectNode logExercise(){
-        ExerciseLog exerciseLog = new ExerciseLog();
-
         ObjectMapper objectMapper = new ObjectMapper();
-        jsonNode = objectMapper.createObjectNode();
-        jsonNode.put("Date", this.date.toString());
-        jsonNode.put("Exercise Type", this.exerciseType);
-        jsonNode.put("Duration", String.valueOf(duration.toMinutes()));
+        _jsonNode = objectMapper.createObjectNode();
+        _jsonNode.put("Date", this._date.toString());
+        _jsonNode.put("Exercise Type", this._exerciseType);
+        _jsonNode.put("Duration", String.valueOf(_duration.toMinutes()));
 
-        return jsonNode;
-    }
-
-    public double calculateSpeed(double distance, Duration duration){
-        return distance / duration.toMinutes() * 60; // Calculate speed in km/h
+        return _jsonNode;
     }
 
 }

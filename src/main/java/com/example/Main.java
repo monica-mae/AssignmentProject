@@ -6,11 +6,14 @@ public class Main{
 
     public static void main(String[] args) {
         Main main = new Main();
+
+        //Runs sign up function from user and assigns the returned user to currentUser
         // User user = new User();
         // UserAccount currentUser = user.signUp();
 
         UserAccount currentUser = new UserAccount("sarah","sarah@example.com","password");
 
+        //Asks user if they would like to log a new exercise or view their exercise history
         System.out.println("What would you like to do?");
         String userOption = main.checkUserOption(new HashMap<String, String>() {
             {
@@ -21,15 +24,15 @@ public class Main{
 
         int option = Integer.parseInt(userOption);
 
+        //Selection on the option inputted using a switch case
         switch (option) {
+            //If the first option is inputted, user is asked to choose an exercise type
             case 1:
                 System.out.println("Option 1 selected.");
-                // Exercise exercise = new Exercise();
-                // exercise.logExercise();
                 String exerciseType = main.chooseExerciseType();
+                //For each option, if it is selected, an instance of each object is created and the logging function is called
                 if (exerciseType.equals("Running")) {
                     Running running = new Running(currentUser);
-                    // running.getData();
                     running.logRunning();
                 }
                 else if (exerciseType.equals("Swimming")){
@@ -42,14 +45,14 @@ public class Main{
                 }
 
                 break;
+            //If second option is inputted, instance of class ExerciseHistory is created and getUserHistory is calleds
             case 2:
                 System.out.println("Option 2 selected.");
                 ExerciseHistory exerciseHistory = new ExerciseHistory(currentUser);
                 exerciseHistory.getUserHistory();
                 break;
             default:
-                System.out.println(userOption);
-                System.out.println("Invalid option.");
+                System.out.println("That is not a valid option");
         }
     }
 
@@ -72,11 +75,9 @@ public class Main{
     // Function to check for user option 
     public String checkUserOption(HashMap<String, String> options) 
     {
-
         Scanner scanner = new Scanner(System.in);
         Boolean firstAttempt = true;
         String option;
-        
 
         do {
             if (!firstAttempt) {

@@ -161,4 +161,11 @@ public class WeightLifting extends Exercise{
         return jsonNode;
     }
 
+    public String toString(){
+        String[] dateArray = getDate().toString().split(" ");
+        return "On " + dateArray[0] + " " + dateArray[1] + " " + dateArray[2] +
+                    ", you completed " + exerciseName + ". You did " + sets +
+                    " sets with a weight of " + weight + " KG";
+    }
+
 }

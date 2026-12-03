@@ -1,14 +1,12 @@
 package com.example;
-import java.lang.classfile.Superclass;
 import java.time.Duration;
 import java.util.Scanner;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
-import java.util.ArrayList;
 import java.util.Date;
 
-public class Running extends Exercise {
+public class Running extends Exercise implements Speed{
     private double distance;
     private double speed;
     private UserAccount user;
@@ -33,13 +31,17 @@ public class Running extends Exercise {
         return this.speed;
     }
 
-    
 
     public void logRunning(){
         setExerciseType("Running");
         retrieveInfo();
         logRunningExercise(getDuration());
 
+    }
+
+    //Calculates the speed based on the distance and duration
+    public double calculateSpeed(double distance, Duration duration){
+        return distance / duration.toMinutes() * 60; 
     }
 
     public void logRunningExercise(Duration duration) {
@@ -66,10 +68,11 @@ public class Running extends Exercise {
         return jsonNode;
     }
 
-    public void outputHistory(ArrayList<String> history){
-        for (int i = 0; i < history.size(); i++){
-            System.out.println(i+1 + ". Date - " + history.get(i));
-        }
+    public String toString(){
+        String[] dateArray = getDate().toString().split(" ");
+
+        return "On " + dateArray[0] + " " + dateArray[1] + " " + dateArray[2] + ", you ran " + this.distance + " km in " + getDuration().toMinutes() +
+        " minutes with a speed of " + speed + "km/h";
     }
 
 }

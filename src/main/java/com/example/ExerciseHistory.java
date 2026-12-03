@@ -1,13 +1,10 @@
 package com.example;
 
 import java.io.IOException;
-import java.text.SimpleDateFormat;
 import java.time.Duration;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Scanner;
-import java.util.TimeZone;
 import java.util.Date;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.util.Locale;
@@ -34,7 +31,7 @@ public class ExerciseHistory {
         String[] dateArray = dateString.split(" ");
         String day = dateArray[2];
         String month = dateArray[1];
-        String year = dateArray[5].replace("\"", "");
+        String year = dateArray[5];
         Date date = new Date(Integer.parseInt(year),monthToNum(month),Integer.parseInt(day));
         
         return date;
@@ -120,7 +117,7 @@ public class ExerciseHistory {
             String email = log.get("UserEmail").toString().replace("\"", "");
             if (email.equals(user.getEmail())){
                 //Retrieves the date from each json object and formats it into date
-                Date date = formatDate(log.get("Date").toString());
+                Date date = formatDate(log.get("Date").toString().replace("\"", ""));
 
                 //Retrieves duration from json object and formats it 
                 String d = log.get("Duration").toString().replace("\"", "");
@@ -139,42 +136,44 @@ public class ExerciseHistory {
                 }
 
             }
-        }
-
-        //outputRunningHistory();
-        //outputSwimmingHistory();
-        outputWeightsHistory();
+        }  
+        selectExerciseType();
     }
 
     public void outputRunningHistory(){
-        for(Running runningLog : runningHistory){
-            String[] dateArray = runningLog.getDate().toString().split(" ");
-            System.out.println("On " + dateArray[0] + " " + dateArray[1] + " " + dateArray[2] +
-             ", you ran " + runningLog.getDistance() + " Km in " + runningLog.getDuration().toMinutes() + " minutes" +
-             " with a speed of " + runningLog.getSpeed() + " Km/h");
-        }     
+        if (runningHistory.size() == 0) {
+            System.out.println("You do not have any history of running");
+        }
+        else{
+            for(Running runningLog : runningHistory){
+                System.out.println(runningLog);
+            }     
+        }
     }
 
     public void outputSwimmingHistory(){
-        for (Swimming swimmingLog : swimmingHistory){
-            String[] dateArray = swimmingLog.getDate().toString().split(" ");
-            System.out.println("On " + dateArray[0] + " " + dateArray[1] + " " + dateArray[2] + 
-            ", You swam " + swimmingLog.getLaps() + " laps of a " + swimmingLog.getPoolLength() + " ft pool " +
-            "in " + swimmingLog.getDuration().toMinutes() + " minutes with a speed of " + swimmingLog.getSpeed() + " ft/hr");
+        if (swimmingHistory.size()==0){
+            System.out.println("You do not have any history of swimming");
+        }
+        else{
+            for (Swimming swimmingLog : swimmingHistory){
+                System.out.println(swimmingLog);
+            }
         }
     }
 
     public void outputWeightsHistory(){
-        for (WeightLifting weightsLog : weightsHistory){
-            String[] dateArray = weightsLog.getDate().toString().split(" ");
-            System.out.println("On " + dateArray[0] + " " + dateArray[1] + " " + dateArray[2] +
-                ", you completed " + weightsLog.getExerciseName() + ". You did " + weightsLog.getSets() +
-                " sets"
-            );
-            for (int i = 0; i < weightsLog.getSets(); i++){
-                System.out.println("Set " + (i+1) + " : " + weightsLog.getReps().get(i) + " reps");
+        if (weightsHistory.size()==0){
+            System.out.println("You do not have any history of weight lifting");
+        }
+        else {
+            for (WeightLifting weightsLog : weightsHistory){
+                System.out.println(weightsLog);
+                for (int i = 0; i < weightsLog.getSets(); i++){
+                    System.out.println("Set " + (i+1) + " - " + weightsLog.getReps().get(i) + " reps");
+                }
+                System.out.println();
             }
-            System.out.println();
         }
     }
 
@@ -185,13 +184,13 @@ public class ExerciseHistory {
         String input = scanner.nextLine();
 
         if (input.equals("1")){
-
+            outputRunningHistory();
         }
         else if (input.equals("2")){
-
+             outputSwimmingHistory();
         }
         else if (input.equals("3")){
-
+            outputWeightsHistory();
         }
         else{
             System.out.println("That is not a valid option");

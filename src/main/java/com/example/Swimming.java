@@ -5,7 +5,7 @@ import java.time.Duration;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
-public class Swimming extends Exercise{
+public class Swimming extends Exercise implements Speed{
     private double poolLength;
     private double laps;
     private double speed;
@@ -79,6 +79,11 @@ public class Swimming extends Exercise{
         logSwimmingExercise();
     }
 
+    //Calculates the speed based on the distance and duration
+    public double calculateSpeed(double distance, Duration duration){
+        return distance / duration.toMinutes() * 60; 
+    }
+
 
     public void logSwimmingExercise(){
         getLengthInput();
@@ -101,5 +106,11 @@ public class Swimming extends Exercise{
         jsonNode.put("UserEmail",user.getEmail());
         System.out.println(jsonNode);
         return jsonNode;
+    }
+
+    public String toString(){
+        String[] dateArray = getDate().toString().split(" ");
+        return "On " + dateArray[0] + " " + dateArray[1] + " " + dateArray[2] + 
+                ", You swam " + laps + " laps of a " + poolLength + " ft pool " + speed + " ft/hr";
     }
 }
