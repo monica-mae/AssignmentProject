@@ -1,13 +1,7 @@
-package com.example;
+package com.example.model;
 
 import java.util.HashMap;
 import java.util.Scanner;
-
-import com.example.model.ExerciseHistory;
-import com.example.model.Running;
-import com.example.model.Swimming;
-import com.example.model.UserAccount;
-import com.example.model.WeightLifting;
 
 public class Main{
 

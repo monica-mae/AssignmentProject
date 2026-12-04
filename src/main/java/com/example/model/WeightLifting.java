@@ -64,16 +64,6 @@ public class WeightLifting extends Exercise{
         this._weight = weight;
     }
 
-    //Checks a user input to ensure it can be converted to an integer
-    public boolean checkForInt(String userInput){
-        try{
-            Integer.parseInt(userInput);
-        }
-        catch(Exception e){
-            return false;
-        }   
-        return true;
-    }
 
     //Checks a user input to ensure it can be converted to a double
     public boolean checkForDouble(String userInput){

@@ -62,18 +62,39 @@ public abstract class Exercise {
         return _date;
     }
 
-    //Asks user to input the duration of the exercise
-    public int getExerciseDuration() {
-        System.out.println("Please enter the duration of the exercise in minutes:");
-
-        try {
-            int minutes = Integer.parseInt(scanner.nextLine());
-            _duration = Duration.ofMinutes(minutes);
-        } catch (Exception e) { 
-            System.out.println("Invalid input. Please enter a valid number of minutes.");
-            getExerciseDuration(); //Restarts the process if an invalid number of minutes has been inputted
+    //Checks a user input to ensure it can be converted to an integer
+        public boolean checkForInt(String userInput){
+            try{
+                Integer.parseInt(userInput);
+            }
+            catch(Exception e){
+                return false;
+            }   
+            return true;
         }
-        return (int) _duration.toMinutes();
+
+    //Asks user to input the duration of the exercise
+    public int getExerciseDuration() {  
+        boolean firstAttempt = true;
+        String durationInput;
+
+        //Continously asks user to input duration whilst duration is less than 1 or cannot be converted to an integer
+        do {
+            //If it is not the user's first attempt, an error message is displayed
+            if (!firstAttempt){
+                System.out.println("That is not a valid duration, please ensure you enter a whole number that is higher than 1");
+            }
+            //takes user input
+            System.out.println("Please enter the duration of the exercise in minutes:");
+            durationInput = scanner.nextLine();
+            //Sets first attempt to false
+            firstAttempt = false;
+        } while(!checkForInt(durationInput) || Integer.parseInt(durationInput) < 1);
+
+        //Converts input to duration data type
+        Duration duration = Duration.ofMinutes(Integer.parseInt(durationInput));
+
+        return (int) duration.toMinutes();
     }
 
     //Gets date and exercise duration
