@@ -5,10 +5,12 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 
-import com.fasterxml.jackson.databind.node.ArrayNode;
 
 public class UserJsonReader {
-    ArrayNode users;
+    //Constructor
+    public UserJsonReader(){
+
+    }
 
     //Reads JSON file and returns jsonNode of users
     public JsonNode jsonReader() throws IOException{
@@ -17,23 +19,34 @@ public class UserJsonReader {
         return jsonNode;
     }
 
+    //Finds specific user in User.json with passed in email
     public ArrayList<String> findUser(String email){
+        //Array list to store information about the retrieved user
         ArrayList<String> userInfo = new ArrayList<>();
+
         try{
+            //Reads User.json
             JsonNode json = jsonReader();
+            //If there is no users found, it returns the empty array list
             if (json.isEmpty()){
                 return userInfo;
             }
+            //If users have been found then it loops through each user
             for (var user : json.get("Users")){
+                //Retrieves each user's email
                 String userEmail = user.get("email").toString();
+                //Compares the retrieved email to the inputted email
                 if(userEmail.replace("\"", "").equals(email)){
+                    //If the emails are equal, then the user's name, email and password are added to userInfo
                     userInfo.add(userEmail.replace("\"", ""));
                     userInfo.add(user.get("name").toString().replace("\"", ""));
                     userInfo.add(user.get("password").toString().replace("\"", ""));
+                    //The userInfo list is returned
                     return userInfo;
                 }
             
             }
+            //The userInfo list is returned
             return userInfo;
         }
         catch(IOException e){

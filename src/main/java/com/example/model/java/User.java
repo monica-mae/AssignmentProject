@@ -8,20 +8,32 @@ import java.io.IOException;
 
 
 public class User {
+    //Parameters
     Main main = new Main();
     Scanner scanner = new Scanner(System.in);
 
+    //Constructor
+    public User(){
+
+    }
+
+    //Functions
+
+    //Asks user if they would like to sign in or create account
     public UserAccount signUp() {
         UserAccount userAccount;
         System.out.println("Please select an option to sign in");
 
+        //Creates hashmap of user options, passes it to checkUserOption
         HashMap<String, String> signInOptions = new HashMap<>();
         signInOptions.put("1", "Sign into existing account");
         signInOptions.put("2", "Create new account");
         String option = main.checkUserOption(signInOptions);
 
+        //Selection on user option, if 1 is selected then signIn is called
         if (option.equals("1")) {
             userAccount = signIn();
+        //if 1 is not selected then createAccount is called
         } else {
             userAccount = createAccount();
         }
@@ -29,23 +41,34 @@ public class User {
         return userAccount;
     }
 
+    //Function to allow user to sign into existing account
     public UserAccount signIn(){
+        //Retrieves input for user email
         String email = getUserEmail();
+
+        //Takes input for user's password
         System.out.println("Enter your password");
         String inputtedPassword = scanner.nextLine();
-        ArrayList<String> user = new ArrayList<String>();
 
+        //Creates an empty array list to store user info in
+        ArrayList<String> user = new ArrayList<String>();
+        //Creates an object of userJsonReader
         UserJsonReader userJsonReader = new UserJsonReader();
+        //Calls findUser in userJsonReader, passing in the inputted email, this searches for a user account that matches this email
         user = userJsonReader.findUser(email);
+        //If no user is found, then an error message shows and user is sent back to sign up
         if (user.size()==0){
             System.out.println("Account with this email has not been found, create an account");
             return signUp();
         }
+        //If a user has been found, the retrieved password is compared against the inputted password
         else{
+            //If the passwords are equal, then a new userAccount is created and returned with the relevant data
             if (user.get(2).equals(inputtedPassword)) {
                 UserAccount userAccount = new UserAccount(user.get(1), email, user.get(2));
                 return userAccount;
             }
+            //If the passwords are not equal, then an error message shows and the user is sent back to sign up
             else{
                 System.out.println("Invalid email or password");
                 return signUp();
@@ -54,15 +77,20 @@ public class User {
 
     }
 
+    //Function to create a new account
     public UserAccount createAccount() {
         System.out.println("Create new account selected."); 
+
+        //Retrieves name input from user
         String name = getUserName();
+        //Retrieves email input from user
         String email = getUserEmail();
+        //Retreives password input from user
         String password = getUserPassword();
 
-        
-        UserJsonWriter userJsonWriter = new UserJsonWriter();
-        UserJsonReader userJsonReader = new UserJsonReader ();
+        //Creates an onject of userJsonWriter and UserJsonReader
+        UserJsonWriter userJsonWriter = new UserJsonWriter(); //Used to add new users into User.json
+        UserJsonReader userJsonReader = new UserJsonReader (); //Used to read users from User.json
 
         //Checks if account with this email already exists
         if (userJsonReader.findUser(email).size()==0){
@@ -77,7 +105,7 @@ public class User {
                 return signUp();
             }
         }
-        //If account found with matching email, sends user back to start
+        //If account found with matching email, sends user back to sign up
         else{
             System.out.println("An account with this email already exists");
             return signUp();
@@ -85,24 +113,31 @@ public class User {
         
     }
 
-    //Capitalise first letters of each word in a string
+    //Capitalise first letters of each word in a string eg: jane doe -> Jane Doe / jAne dOe -> Jane Doe
     public String capitaliseFirstLetter(String s){
+        //String used to store the capitalised name
         String capitalisedName = "";
 
+        //Splits the name by spaces to get first name, middle name, last name, etc
         String[] names = s.split(" ");
+        //Loops through each name within the names array
         for (String nameSlice : names){
+            //converts the first letter to a captial and adds it to capitalised name
             capitalisedName += Character.toUpperCase(nameSlice.charAt(0));
+            //Loops through each letter in the rest of that name, converts it to lowercase and adds it to capitalised name
             for (int j = 1; j < nameSlice.length(); j++){
                 capitalisedName += Character.toLowerCase(nameSlice.charAt(j));
             }
+            //Adds a soace at the end of each name
             capitalisedName += " ";
         }
+        //Removes the final space from capitalised name
         capitalisedName = capitalisedName.substring(0, capitalisedName.length()-1);
         return capitalisedName;
     }
 
 
-    //Retrieves the name of the user
+    //Retrieves the name of the user + validates it to ensure a blank string or number cannot be inputted
     public String getUserName(){
         String name;
         int nameAttemptsCount = 0;
@@ -116,12 +151,13 @@ public class User {
             System.out.println("Please enter your name");
             name = scanner.nextLine();
             nameAttemptsCount++;
-        } while(name.matches(".*\\d.*") || name.replace(" ", "").isEmpty()); //Checks if inputted name contains a number or is empty, if yes, user will be asked to input name again
+            //Checks if inputted name contains a number or is empty, if yes, user will be asked to input name again
+        } while(name.matches(".*\\d.*") || name.replace(" ", "").isEmpty()); 
 
         return capitaliseFirstLetter(name);
     }
 
-    //Retrieves user's email address
+    //Retrieves user's email address + validates it to ensure the email is in a valid email format
     public String getUserEmail(){
         String email;        
         int emailAttemptsCount = 0;
@@ -142,41 +178,57 @@ public class User {
         return email.toLowerCase();
     }
 
+    //Checks if there is an uppercase letter in the password
     public boolean checkForUpperCase(String password){
         boolean upperFound = false;
+        //Loops through each letter
         for (int i = 0; i < password.length(); i++){
+            //Checks if the letter is uppercase
             if (Character.isUpperCase(password.charAt(i))){
+                //If yes, upperFound is updated to true
                 upperFound = true;
             }
         }
+        //Returns final boolean
         return upperFound;
     }
 
+    //Retrieves input for password from user
     public String getUserPassword(){
         boolean validPassword = true;
 
+        //outputs all password requirements
         System.out.println("Create a password");
         System.out.println("Password must be atleast 8 characters long");
         System.out.println("Password must contain atleast 1 number");
         System.out.println("Password must contain atleast 1 upper case");
+        //Takes password input
         String password = scanner.nextLine(); 
 
+        //Checks if the password length is less that 8
         if (password.length() < 8){
+            //if yes, then valid password is set to false and error message is displayed
             validPassword = false;
             System.out.println("Invalid password length");
         }
+        //Checks is the password doesn't containa number
         else if (!password.matches(".*\\d.*")){
+            //If no number is found, then valid password is set to false and error message is displayed
             validPassword = false;
             System.out.println("Password does not include a number");
         }
+        //Checks if the password doesn't contain an uppercase
         else if (!checkForUpperCase(password)){
+            //If there is no uppercase found, then valid password is set to false and error message is displayed
             validPassword = false;
             System.out.println("Password does not include an uppercase");
         }
 
+        //If the password is valid, then it is returned
         if (validPassword){
             return password;
         }
+        //If the password is not valid, then the function recursively calls itself so the user can input their password agains
         else{
             return getUserPassword();
         }

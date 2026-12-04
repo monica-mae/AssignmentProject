@@ -1,5 +1,4 @@
 package com.example.model.java;
-// import com.example.HelloWorld.Java.HelloWorld;
 
 import java.util.HashMap;
 import java.util.Scanner;
@@ -60,7 +59,6 @@ public class Main{
 
     //function to choose the type of exercise to log
     public String chooseExerciseType() {
-        // Boolean firstAttempt = true;
         HashMap<String, String> exerciseTypes = new HashMap<>();
         exerciseTypes.put("1", "Running");
         exerciseTypes.put("2", "Swimming");
@@ -74,7 +72,7 @@ public class Main{
         return exerciseTypes.get(exerciseType);
     }
 
-    // Function to check for user option 
+    // reusable function to check for user option 
     public String checkUserOption(HashMap<String, String> options) 
     {
         Scanner scanner = new Scanner(System.in);
@@ -82,7 +80,9 @@ public class Main{
         String option;
 
 
+        //Loops through options in hashmap and takes user input + validates it
         do {
+            //If it is the first attempt, the error message will not show
             if (!firstAttempt) {
                 System.out.println("Invalid input. Please enter a valid option.");
             }

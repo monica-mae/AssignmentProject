@@ -49,6 +49,11 @@
             "name": "Anna",
             "email": "anna@example.com",
             "password": "Password325"
+        },
+        {
+            "email": "dave@example.com",
+            "password": "Password1234",
+            "name": "Dave"
         }
     ]
 }

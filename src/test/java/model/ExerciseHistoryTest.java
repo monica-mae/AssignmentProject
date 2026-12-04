@@ -35,7 +35,7 @@ public class ExerciseHistoryTest {
     //Normal test to ensure formatDate works correctly
     @Test 
     public void normalFormatDate(){
-        Date expected = new Date(2026,11,12);
+        Date expected = new Date("2026/11/12");
         Date test = exerciseHistory.formatDate("Thu Nov 12 00:00:00 GMT 2026");
         assertEquals(expected,test);
     }

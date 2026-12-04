@@ -9,10 +9,28 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
 public class ExerciseLog {
+    //Parameters
     private ObjectNode jsonNode;
 
+    //Constructor
+    public ExerciseLog(){
+
+    }
+
+    //Getters and setters
+    public void setJsonNode(ObjectNode jsonNode){
+        this.jsonNode = jsonNode;
+    }
+    
+    public ObjectNode getJsonNode() {
+        return this.jsonNode;
+    }
+
+
+    //Functions
+
+    //Calls json writer in try catch statement to prevent IO error breaking system
     public void logJson(){
-        System.out.println(this.jsonNode);
         try{
             jsonWriter();
         }
@@ -22,24 +40,17 @@ public class ExerciseLog {
         
     }
 
-    public void setJsonNode(ObjectNode jsonNode){
-        this.jsonNode = jsonNode;
-    }
-    
-    public ObjectNode getJsonNode() {
-        return this.jsonNode;
-    }
-
+    //Reads Exercise.json and stores it into jsonNode
     public JsonNode jsonReader() throws IOException{
         ObjectMapper objectMapper = new ObjectMapper();
         JsonNode exerciseLogs = objectMapper.readTree(new File("Exercise.json"));
         return exerciseLogs;
     }
 
+    //Writes to Exercise.json
     public void jsonWriter() throws IOException{
         ObjectMapper objectMapper = new ObjectMapper();
         ArrayNode exerciseLogs = objectMapper.createArrayNode();
-        ObjectNode exercise = objectMapper.convertValue(jsonNode, ObjectNode.class);
         JsonNode json = jsonReader();
         ObjectNode updatedJson = objectMapper.createObjectNode();
 
@@ -53,6 +64,7 @@ public class ExerciseLog {
             exerciseLogs.add(jsonNode);
         }
 
+        //Updates JSON and writes the new object node to Exercise.json
         updatedJson.set("Exercise",exerciseLogs);
         objectMapper.writeValue(new File("Exercise.json"), updatedJson);
     }

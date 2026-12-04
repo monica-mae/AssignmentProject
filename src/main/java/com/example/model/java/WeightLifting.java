@@ -8,40 +8,60 @@ import com.example.storage.java.ExerciseLog;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
 public class WeightLifting extends Exercise{
-    private String exerciseName;
-    private ArrayList<Integer> reps = new ArrayList<Integer>();
-    private int sets;
-    private double weight;
-    private UserAccount user;
+    //parameters
+    private String _exerciseName;
+    private ArrayList<Integer> _reps = new ArrayList<Integer>();
+    private int _sets;
+    private double _weight;
+    private UserAccount _user;
     Scanner scanner = new Scanner(System.in);
 
+    //Constructors
     public WeightLifting(UserAccount user){
-        this.user = user;
+        this._user = user;
     }
 
     public WeightLifting(Date date, Duration duration, String exerciseName, int sets, ArrayList<Integer> reps, double weight){
         setDate(date);
         setDuration(duration);
-        this.exerciseName = exerciseName;
-        this.sets = sets;
-        this.reps = reps;
-        this.weight = weight;
+        this._exerciseName = exerciseName;
+        this._sets = sets;
+        this._reps = reps;
+        this._weight = weight;
     }
 
+    //getters and setters (There are currently no setters as these values are never changed)
+
     public String getExerciseName(){
-        return this.exerciseName;
+        return this._exerciseName;
+    }
+
+    public void setExerciseName(String exerciseName){
+        this._exerciseName = exerciseName;
     }
 
     public ArrayList<Integer> getReps(){
-        return this.reps;
+        return this._reps;
+    }
+
+    public void setReps(ArrayList<Integer> reps){
+        this._reps = reps;
     }
 
     public int getSets(){
-        return this.sets;
+        return this._sets;
+    }
+
+    public void setSets(int sets){
+        this._sets = sets;
     }
 
     public double getWeight(){
-        return this.weight;
+        return this._weight;
+    }
+
+    public void setWeight(double weight){
+        this._weight = weight;
     }
 
     //Checks a user input to ensure it can be converted to an integer
@@ -59,22 +79,25 @@ public class WeightLifting extends Exercise{
     public void getRepsPerSet(){
         boolean firstAttempt = true;
         //Loops through the number of sets to ask how many reps they did in each
-        for (int i = 0; i < sets; i++){
+        for (int i = 0; i < _sets; i++){
             firstAttempt = true;
             String repInput;
             System.out.println("How many reps did you do in set " + (i+1));
             do{
+                //If it is not the first attempt, then an error message will show
                 if (!firstAttempt){
                     System.out.println("Invalid number of reps, you must enter an integer");
                 }
 
+                //takes input from user
                 repInput = scanner.nextLine();
+                //Updates first attempt to equal false as it's no loger the users' first attempt
                 firstAttempt = false;
-            }while(!checkForInt(repInput));
-            reps.add(Integer.parseInt(repInput));
-        }
+            }while(!checkForInt(repInput)); //Continously runs whilst the inputted value is not an integer
 
-        System.out.println(reps);
+            //Adds the inputted reps to the reps array list
+            _reps.add(Integer.parseInt(repInput));
+        }
     }
 
     //gets weight from user, continuously asks until a valid double is entered
@@ -82,18 +105,25 @@ public class WeightLifting extends Exercise{
         String weightInput = "";
         boolean firstAttempt = true;
         do{
+            //if it's not the first attempt, then error message shows
             if (!firstAttempt){
                 System.out.println("Invalid weight, you must enter a number");
             } 
-            System.out.println("Enter the weight used in kg");
-            weightInput = scanner.nextLine();
-            firstAttempt = false;
-        }while(!checkForDouble(weightInput));
 
-        this.weight = Double.parseDouble(weightInput);
+            //Asks user to input weight
+            System.out.println("Enter the weight used in kg");
+            //takes user input
+            weightInput = scanner.nextLine();
+            //Sets firstAttempt to false as user is no longer on their first attempt
+            firstAttempt = false;
+        }while(!checkForDouble(weightInput)); //Continously runs whilst the inputted value is not a double
+
+        //Converts the inputted value to a double and sets this.weight to it
+        this._weight = Double.parseDouble(weightInput);
     }
 
-    public void getUserInputs(){
+
+    public void getNameInput(){
         String setsInput = "";
         boolean firstAttempt = true;
 
@@ -103,9 +133,9 @@ public class WeightLifting extends Exercise{
             }
 
             System.out.println("Please enter the weight lifting exercise (eg, squats)");
-            this.exerciseName = scanner.nextLine();
+            this._exerciseName = scanner.nextLine();
             firstAttempt = false;
-        }while(this.exerciseName.isEmpty());
+        }while(this._exerciseName.isEmpty());
 
 
         firstAttempt = true;
@@ -123,7 +153,7 @@ public class WeightLifting extends Exercise{
             firstAttempt = false;
         }while(!checkForInt(setsInput));
 
-        this.sets = Integer.parseInt(setsInput);
+        this._sets = Integer.parseInt(setsInput);
 
         getRepsPerSet();
     }
@@ -131,7 +161,7 @@ public class WeightLifting extends Exercise{
     public void logWeightLifting(){
         setExerciseType("Weight Lifting");
         retrieveInfo();
-        getUserInputs();
+        getNameInput();
         
         ObjectNode json = logExercise();
         ExerciseLog exerciseLog = new ExerciseLog();
@@ -143,11 +173,11 @@ public class WeightLifting extends Exercise{
     @Override
     public ObjectNode logExercise() {
         ObjectNode jsonNode = super.logExercise();
-        jsonNode.put("Name", exerciseName);
-        jsonNode.put("Weight",String.valueOf(weight)+" kg");
-        jsonNode.put("Sets",String.valueOf(sets));
-        jsonNode.put("Reps/set",String.valueOf(reps));
-        jsonNode.put("UserEmail",user.getEmail());
+        jsonNode.put("Name", _exerciseName);
+        jsonNode.put("Weight",String.valueOf(_weight)+" kg");
+        jsonNode.put("Sets",String.valueOf(_sets));
+        jsonNode.put("Reps/set",String.valueOf(_reps));
+        jsonNode.put("UserEmail",_user.getEmail());
         System.out.println(jsonNode);
         return jsonNode;
     }
@@ -155,8 +185,8 @@ public class WeightLifting extends Exercise{
     public String toString(){
         String[] dateArray = getDate().toString().split(" ");
         return "On " + dateArray[0] + " " + dateArray[1] + " " + dateArray[2] +
-                    ", you completed " + exerciseName + ". You did " + sets +
-                    " sets with a weight of " + weight + " KG";
+                    ", you completed " + _exerciseName + ". You did " + _sets +
+                    " sets with a weight of " + _weight + " KG";
     }
 
 }

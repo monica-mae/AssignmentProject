@@ -14,15 +14,48 @@ import java.time.Month;
 
 public class ExerciseHistory {
     //parameters
-    private UserAccount user;
+    private UserAccount _user;
     private ArrayList<Running> runningHistory = new ArrayList<Running>();
     private ArrayList<Swimming> swimmingHistory = new ArrayList<Swimming>();
     private ArrayList<WeightLifting> weightsHistory = new ArrayList<WeightLifting>();
 
     //Constructor
     public ExerciseHistory(UserAccount user){
-        this.user = user;
+        this._user = user;
     }
+
+    //Getters and setters
+    public UserAccount getUser(){
+        return _user;
+    }
+
+    public ArrayList<Running> getRunningList(){
+        return this.runningHistory;
+    }
+
+    public void setRunningList(ArrayList<Running> runningList){
+        this.runningHistory = runningList;
+    }
+
+    public ArrayList<Swimming> getSwimmingList(){
+        return this.swimmingHistory;
+    }
+
+    public void setSwimmingList(ArrayList<Swimming> swimmingList){
+        this.swimmingHistory = swimmingList;
+    }
+
+    public ArrayList<WeightLifting> getWeightsList(){
+        return this.weightsHistory;
+    }
+
+    public void setWeightsList(ArrayList<WeightLifting> weightsList){
+        this.weightsHistory = weightsList;
+    }
+
+
+
+    //Functions
 
     //Convets a month abbreviation to it's number eg. Nov -> 11
     public int monthToNum(String monthAbbreviation){
@@ -115,22 +148,24 @@ public class ExerciseHistory {
 
     }
 
+    //Retrieves user exercise history
     public void getUserHistory(){
         ExerciseLog exerciseLog = new ExerciseLog();
         JsonNode json;
 
+        //Retrieves info from Exercise.json
         try{
             json = exerciseLog.jsonReader();
-            // System.out.println(json);
         }
         catch (IOException e){
             System.out.println("Could not load exercise history");
             return;
         }
 
+        //loops through returned json info and checks if it belongs to the current user
         for (var log : json.get("Exercise")){
             String email = log.get("UserEmail").toString().replace("\"", "");
-            if (email.equals(user.getEmail())){
+            if (email.equals(_user.getEmail())){
                 //Retrieves the date from each json object and formats it into date
                 Date date = formatDate(log.get("Date").toString().replace("\"", ""));
 
@@ -138,14 +173,17 @@ public class ExerciseHistory {
                 String d = log.get("Duration").toString().replace("\"", "");
                 Duration duration = Duration.ofMinutes(Integer.parseInt(d));
 
+                //If it is a running exercise, it is added to the running array
                 if (log.get("Exercise Type").toString().replace("\"", "").equals("Running")){
                     createRunningArray(log, date, duration);
                 }
 
+                //if it is a swimming exercise, it is added to the swimming array
                 else if (log.get("Exercise Type").toString().replace("\"", "").equals("Swimming")){
                     createSwimmingArray(log, date, duration);
                 }
 
+                //If it is a weight lifting exercise, it is added to the weights array
                 else if (log.get("Exercise Type").toString().replace("\"", "").equals("Weight Lifting")){
                     createWeightsArray(log, date, duration);
                 }
@@ -155,7 +193,9 @@ public class ExerciseHistory {
         selectExerciseType();
     }
 
+    //Loops through the running array and outputs information about each run
     public void outputRunningHistory(){
+        //If the user has not logged any running exercises previously then a message will be displayed to let the user know
         if (runningHistory.size() == 0) {
             System.out.println("You do not have any history of running");
         }
@@ -166,7 +206,9 @@ public class ExerciseHistory {
         }
     }
 
+    //Loops through the swimming array and outputs information about each swim
     public void outputSwimmingHistory(){
+        //If the user has not logged any swimming exercises previously then a message will be displayed to let the user know
         if (swimmingHistory.size()==0){
             System.out.println("You do not have any history of swimming");
         }
@@ -177,7 +219,9 @@ public class ExerciseHistory {
         }
     }
 
+    //Loops through the weights array and outputs information about each weight lifting exercise
     public void outputWeightsHistory(){
+        //If the user has not logged any weight lifting exercises previously then a message will be displayed to let the user know
         if (weightsHistory.size()==0){
             System.out.println("You do not have any history of weight lifting");
         }
@@ -192,6 +236,7 @@ public class ExerciseHistory {
         }
     }
 
+    //Allows user tot decide which exercise type they would like to view their history for
     public void selectExerciseType(){
         Scanner scanner = new Scanner(System.in);
         System.out.println("Would you like to view you history of running (1), swimming (2) or weight lifting (3)?");

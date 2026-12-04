@@ -10,6 +10,12 @@ import java.io.IOException;
 
 
 public class UserJsonWriter {
+
+    //constructor
+    public UserJsonWriter(){
+        
+    }
+
     UserJsonReader userJsonReader = new UserJsonReader();
 
     //Adds new user to User.json

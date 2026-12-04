@@ -7,12 +7,14 @@ import com.example.storage.java.ExerciseLog;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
 public class Swimming extends Exercise implements Speed{
+    //Parameters
     private double poolLength;
     private double laps;
     private double speed;
     private UserAccount user;
     private Scanner scanner = new Scanner(System.in);
 
+    //Constructors
     public Swimming(UserAccount user) {
         this.user = user;
     }
@@ -25,6 +27,7 @@ public class Swimming extends Exercise implements Speed{
         this.speed = speed;
     }
 
+    //Getters and setters
     public void setPoolLength(double length){
         this.poolLength = length;
     }
@@ -41,17 +44,22 @@ public class Swimming extends Exercise implements Speed{
         return this.laps;
     }
 
-    public double getSpeed(){
+    public double getSpeed(){ //Speed doesn't have a setter as it is calculated within the class
         return this.speed;
     }
 
+    //Functions
+
+    //Takes input of pool length from user
     public double getLengthInput(){
         System.out.println("What is the length of the pool? (ft)");
         String lengthInput = scanner.nextLine();
 
+        //Try catch to ensure a double has been inputted
         try{
             this.poolLength = Double.parseDouble(lengthInput);
         }
+        //If a double has not been inputted, error message shows and function reccursively calls itself again
         catch(Exception e){
             System.out.println("That is not a valid pool length, please try again");
             this.poolLength = getLengthInput();
@@ -60,13 +68,16 @@ public class Swimming extends Exercise implements Speed{
         return this.poolLength;
     }
 
+    //Takes input of number of laps from user
     public double getLapsInput(){
         System.out.println("How many laps did you do?");
         String lapsInput = scanner.nextLine();
 
+        //Try catch to ensure a double has been inputted
         try{
             this.laps =  Double.parseDouble(lapsInput);
         }
+        //If a double has not been inputted, error message shows and function reccursively calls itself again
         catch(Exception e){
             System.out.println("That is not a valid number of laps, please try again");
             this.laps = getLapsInput();
@@ -74,6 +85,7 @@ public class Swimming extends Exercise implements Speed{
         return this.laps;
     }
 
+    //Calls necesarry functions to log a swimming exercise
     public void logSwimming(){
         setExerciseType("Swimming");
         retrieveInfo();
@@ -87,10 +99,18 @@ public class Swimming extends Exercise implements Speed{
 
 
     public void logSwimmingExercise(){
+        //gets user inputs of pool length and number of laps
         getLengthInput();
         getLapsInput();
+        // Calculates the total distance swam
         double totalDistance = this.poolLength * this.laps;
+
+        //Calls calculateSpeed from Speed interface to calculate the speed of the exercise
         speed = calculateSpeed(totalDistance, getDuration());
+
+        System.out.println("Swimming exercise logged: Pool length = " + poolLength + " Number of laps: " + laps + " km, Speed = " + speed + " km/h");
+
+        //Creates json object of information and passes it to the ExerciseLog class to append exercise.json
         ObjectNode json = logExercise();
         ExerciseLog exerciseLog = new ExerciseLog();
         exerciseLog.setJsonNode(json);
@@ -98,14 +118,17 @@ public class Swimming extends Exercise implements Speed{
     }
 
 
+    //Polymorphism on super class logExercise to add inputted info
     @Override
     public ObjectNode logExercise() {
+        //Calls logExercise from super class to retrieve basic json
         ObjectNode jsonNode = super.logExercise();
+
+        //Adds inputted pool length, number of laps, calculated speed and user email to json
         jsonNode.put("pool length", String.valueOf(poolLength));
         jsonNode.put("number of laps", String.valueOf(laps));
         jsonNode.put("Speed",String.valueOf(speed)+" ft/hr");
         jsonNode.put("UserEmail",user.getEmail());
-        System.out.println(jsonNode);
         return jsonNode;
     }
 

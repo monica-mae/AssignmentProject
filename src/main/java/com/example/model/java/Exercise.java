@@ -15,6 +15,11 @@ public abstract class Exercise {
 
     Scanner scanner = new Scanner(System.in);
 
+    //Constructor 
+    public Exercise(){
+        
+    }
+
     //Getters and setters
     public Date getDate(){
         return this._date;
