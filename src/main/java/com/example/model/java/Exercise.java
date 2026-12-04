@@ -17,7 +17,7 @@ public abstract class Exercise {
 
     //Constructor 
     public Exercise(){
-        
+
     }
 
     //Getters and setters
@@ -80,17 +80,6 @@ public abstract class Exercise {
     public void retrieveInfo(){
         this._date = getExerciseDate();
         this._duration = Duration.ofMinutes(getExerciseDuration());
-    }
-
-    //Checks a user input to ensure it can be converted to a double
-    public boolean checkForDouble(String userInput){
-        try{
-            Double.parseDouble(userInput);
-        }
-        catch(Exception e){
-            return false;
-        }   
-        return true;
     }
 
     //Creates a JSON node of the inputted exercise to be logged into Exercise.json

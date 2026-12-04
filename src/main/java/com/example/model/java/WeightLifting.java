@@ -75,6 +75,17 @@ public class WeightLifting extends Exercise{
         return true;
     }
 
+    //Checks a user input to ensure it can be converted to a double
+    public boolean checkForDouble(String userInput){
+        try{
+            Double.parseDouble(userInput);
+        }
+        catch(Exception e){
+            return false;
+        }   
+        return true;
+    }
+
 
     public void getRepsPerSet(){
         boolean firstAttempt = true;

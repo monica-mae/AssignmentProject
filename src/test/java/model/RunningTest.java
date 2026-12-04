@@ -22,5 +22,15 @@ public class RunningTest {
         assertEquals(10.0, speed, 0.001);
     }
 
-    //Erronious test to check that 
+    @Test 
+    public void normalCheckForDouble(){
+        boolean test = running.checkForDouble("2.6");
+        assertEquals(true, test);
+    }
+
+    @Test 
+    public void erroneousCheckForDouble(){
+        boolean test = running.checkForDouble("s");
+        assertEquals(false, test);
+    }
 }
