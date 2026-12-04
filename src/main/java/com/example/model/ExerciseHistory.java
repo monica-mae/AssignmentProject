@@ -1,4 +1,4 @@
-package com.example.model.java;
+package com.example.model;
 
 import java.io.IOException;
 import java.time.Duration;

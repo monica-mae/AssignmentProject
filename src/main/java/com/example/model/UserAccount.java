@@ -1,4 +1,4 @@
-package com.example.model.java;
+package com.example.model;
 
 //Class to store information about the user account
 public class UserAccount {

@@ -1,11 +1,12 @@
 package model;
 import org.junit.Test;
+
+import com.example.model.Running;
+import com.example.model.UserAccount;
+
 import static org.junit.Assert.assertEquals;
 
 import java.time.Duration;
-
-import com.example.model.java.Running;
-import com.example.model.java.UserAccount;
 
 public class RunningTest {
     UserAccount testUser = new UserAccount("Jane", "jane@example.com","Password1234");

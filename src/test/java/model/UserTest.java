@@ -1,7 +1,7 @@
 package model;
 import org.junit.Test;
 
-import com.example.model.java.User;
+import com.example.model.User;
 
 import static org.junit.Assert.assertEquals;
 

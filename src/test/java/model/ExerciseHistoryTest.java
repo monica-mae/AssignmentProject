@@ -1,11 +1,12 @@
 package model;
 
 import org.junit.Test;
+
+import com.example.model.ExerciseHistory;
+import com.example.model.UserAccount;
+
 import static org.junit.Assert.assertEquals;
 import java.util.Date;
-
-import com.example.model.java.ExerciseHistory;
-import com.example.model.java.UserAccount;
 
 
 public class ExerciseHistoryTest {

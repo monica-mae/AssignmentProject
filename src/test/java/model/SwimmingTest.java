@@ -1,12 +1,13 @@
 package model;
 import org.junit.Test;
+
+import com.example.model.Swimming;
+import com.example.model.UserAccount;
+
 import static org.junit.Assert.assertEquals;
 
 import java.io.ByteArrayInputStream;
 import java.time.Duration;
-
-import com.example.model.java.Swimming;
-import com.example.model.java.UserAccount;
 
 public class SwimmingTest {
     @Test 

@@ -3,7 +3,7 @@ package model;
 
 import org.junit.Test;
 
-import com.example.model.java.Exercise;
+import com.example.model.Exercise;
 
 import static org.junit.Assert.assertEquals;
 

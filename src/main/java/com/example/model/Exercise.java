@@ -1,4 +1,4 @@
-package com.example.model.java;
+package com.example.model;
 import java.time.Duration;
 import java.util.Date;
 import java.util.Scanner;

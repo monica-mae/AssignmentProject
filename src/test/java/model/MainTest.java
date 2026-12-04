@@ -1,7 +1,7 @@
 package model;
 import org.junit.Test;
 
-import com.example.model.java.Main;
+import com.example.Main;
 
 import static org.junit.Assert.assertEquals;
 import java.io.ByteArrayInputStream;
