@@ -26,7 +26,7 @@ public class ExerciseTest {
    }
 
    @Test 
-   public void testgetExerciseDuration(){
+   public void testGetExerciseDuration(){
         //Sets user input to 30
         String data = "30";
         System.setIn(new ByteArrayInputStream(data.getBytes()));
@@ -34,8 +34,22 @@ public class ExerciseTest {
         Exercise exercise = new Exercise() {};
         int result = exercise.getExerciseDuration();
     
-        //Checks thats when 2026/12/11 is inputted, the date value is returned" is returned
+        //Checks thats when 30 is inputted, the integer of 30 is returned
         assertEquals(30, result);
+   }
+
+   //Boundary test to ensure 1 is accepted by getExerciseDuration
+   @Test 
+   public void boundaryGetExerciseDuration(){
+        //Sets user input to 1
+        String data = "1";
+        System.setIn(new ByteArrayInputStream(data.getBytes()));
+
+        Exercise exercise = new Exercise() {};
+        int result = exercise.getExerciseDuration();
+    
+        //Checks thats when 1 is inputted, an integer of 1 is returned
+        assertEquals(1, result);
    }
 
    
