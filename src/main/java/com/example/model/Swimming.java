@@ -64,25 +64,26 @@ public class Swimming extends Exercise implements Speed{
             //takes user input
             lengthInput = scanner.nextLine();
             firstAttempt = false;
-        }while(!checkForDouble(lengthInput) || Double.parseDouble(lengthInput) < 1); // continues to run until a valid double has been inputted
+        }while(!checkForDouble(lengthInput) || Double.parseDouble(lengthInput) < 1); // continues to run until a valid double, that is 1 or higher has been inputted
         return Double.parseDouble(lengthInput);
     }
 
     //Takes input of number of laps from user
     public double getLapsInput(){
-        System.out.println("How many laps did you do?");
-        String lapsInput = scanner.nextLine();
-
-        //Try catch to ensure a double has been inputted
-        try{
-            this.laps =  Double.parseDouble(lapsInput);
-        }
-        //If a double has not been inputted, error message shows and function reccursively calls itself again
-        catch(Exception e){
-            System.out.println("That is not a valid number of laps, please try again");
-            this.laps = getLapsInput();
-        }
-        return this.laps;
+        String lapsInput = "";
+        boolean firstAttempt = true;
+        do{
+            //if the user has attempted to input laps more than once, an error message will show
+            if (!firstAttempt){
+                System.out.println("Invalid number of laps, you must enter a number that is 1 or higher");
+            } 
+            
+            System.out.println("How many laps did you do?");
+            //takes user input
+            lapsInput = scanner.nextLine();
+            firstAttempt = false;
+        }while(!checkForDouble(lapsInput) || Double.parseDouble(lapsInput) < 1); // continues to run until a valid double, that is 1 or higher has been inputted
+        return Double.parseDouble(lapsInput);
     }
 
     //Calls necesarry functions to log a swimming exercise
