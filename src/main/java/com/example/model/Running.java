@@ -72,14 +72,14 @@ public class Running extends Exercise implements Speed,CheckForDouble{
         do{
             //if the user has attempted to input distance more than once, an error message will show
             if (!firstAttempt){
-                System.out.println("Invalid distance, you must enter a number");
+                System.out.println("Invalid distance, you must enter a number that is 1 or higher");
             } 
             
             System.out.println("Enter the distance (in kilometers):");
             //takes user input
             distanceInput = scanner.nextLine();
             firstAttempt = false;
-        }while(!checkForDouble(distanceInput)); // continues to run until a valid double has been inputted
+        }while(!checkForDouble(distanceInput) || Double.parseDouble(distanceInput) < 1); // continues to run until a valid double has been inputted
         return Double.parseDouble(distanceInput);
     }
 
