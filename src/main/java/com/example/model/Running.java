@@ -6,7 +6,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 
 import java.util.Date;
 
-public class Running extends Exercise implements Speed,CheckForDouble{
+public class Running extends Exercise implements Speed{
     //parameters
     private double distance;
     private double speed;
@@ -47,17 +47,6 @@ public class Running extends Exercise implements Speed,CheckForDouble{
         retrieveInfo();
         logRunningExercise(getDuration());
 
-    }
-
-    //Checks a user input to ensure it can be converted to a double
-    public boolean checkForDouble(String userInput){
-        try{
-            Double.parseDouble(userInput);
-        }
-        catch(Exception e){
-            return false;
-        }   
-        return true;
     }
 
     //Calculates the speed based on the distance and duration

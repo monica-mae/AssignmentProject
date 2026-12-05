@@ -45,6 +45,23 @@ public class SwimmingTest {
     }
 
     @Test 
+    public void boundaryGetLength(){
+        //Sets user input for function
+        String data = "1";
+        System.setIn(new ByteArrayInputStream(data.getBytes()));
+
+        //Creates object of Swimming class
+        UserAccount testUser = new UserAccount("Jane", "jane@example.com","Password1234");
+        Swimming swimming = new Swimming(testUser);
+
+        //Runs function to receive actual result
+        double result = swimming.getLengthInput();
+
+        //Compares expected result to actual result
+        assertEquals(1, result, 0.001);
+    }
+
+    @Test 
     public void testGetLaps(){
         //Sets user input for function
         String data = "10";

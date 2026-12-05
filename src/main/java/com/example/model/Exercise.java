@@ -45,6 +45,17 @@ public abstract class Exercise {
         return _jsonNode;
     }
 
+    //Checks a user input to ensure it can be converted to a double
+    public boolean checkForDouble(String userInput){
+        try{
+            Double.parseDouble(userInput);
+        }
+        catch(Exception e){
+            return false;
+        }   
+        return true;
+    }
+
     //Asks user to input the date of the exercise 
     public Date getExerciseDate() {
         

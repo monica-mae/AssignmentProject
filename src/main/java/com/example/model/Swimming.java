@@ -52,20 +52,20 @@ public class Swimming extends Exercise implements Speed{
 
     //Takes input of pool length from user
     public double getLengthInput(){
-        System.out.println("What is the length of the pool? (ft)");
-        String lengthInput = scanner.nextLine();
-
-        //Try catch to ensure a double has been inputted
-        try{
-            this.poolLength = Double.parseDouble(lengthInput);
-        }
-        //If a double has not been inputted, error message shows and function reccursively calls itself again
-        catch(Exception e){
-            System.out.println("That is not a valid pool length, please try again");
-            this.poolLength = getLengthInput();
-        }
-
-        return this.poolLength;
+        String lengthInput = "";
+        boolean firstAttempt = true;
+        do{
+            //if the user has attempted to input length more than once, an error message will show
+            if (!firstAttempt){
+                System.out.println("Invalid pool length, you must enter a number that is 1 or higher");
+            } 
+            
+            System.out.println("Enter the length of the pool (ft):");
+            //takes user input
+            lengthInput = scanner.nextLine();
+            firstAttempt = false;
+        }while(!checkForDouble(lengthInput) || Double.parseDouble(lengthInput) < 1); // continues to run until a valid double has been inputted
+        return Double.parseDouble(lengthInput);
     }
 
     //Takes input of number of laps from user
