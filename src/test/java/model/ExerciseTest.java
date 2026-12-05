@@ -52,6 +52,20 @@ public class ExerciseTest {
         assertEquals(1, result);
    }
 
+     @Test 
+    public void normalCheckForDouble(){
+        Exercise exercise = new Exercise() {};
+        boolean test = exercise.checkForDouble("3.5");
+        assertEquals(true, test);
+    }
+
+    @Test 
+    public void erroneousCheckForDouble(){
+        Exercise exercise = new Exercise() {};
+        boolean test = exercise.checkForDouble("a");
+        assertEquals(false, test);
+    }
+
    
 
 }

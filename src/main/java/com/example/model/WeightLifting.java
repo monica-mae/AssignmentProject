@@ -64,6 +64,7 @@ public class WeightLifting extends Exercise{
         this._weight = weight;
     }
 
+    //Functions
 
     public void getRepsPerSet(){
         boolean firstAttempt = true;
@@ -90,13 +91,13 @@ public class WeightLifting extends Exercise{
     }
 
     //gets weight from user, continuously asks until a valid double is entered
-    public void getWeightInput(){
+    public double getWeightInput(){
         String weightInput = "";
         boolean firstAttempt = true;
         do{
             //if it's not the first attempt, then error message shows
             if (!firstAttempt){
-                System.out.println("Invalid weight, you must enter a number");
+                System.out.println("Invalid weight, you must enter a positive number");
             } 
 
             //Asks user to input weight
@@ -105,10 +106,11 @@ public class WeightLifting extends Exercise{
             weightInput = scanner.nextLine();
             //Sets firstAttempt to false as user is no longer on their first attempt
             firstAttempt = false;
-        }while(!checkForDouble(weightInput)); //Continously runs whilst the inputted value is not a double
+        }while(!checkForDouble(weightInput) || Double.parseDouble(weightInput) < 0); //Continously runs whilst the inputted value is not a double
 
         //Converts the inputted value to a double and sets this.weight to it
         this._weight = Double.parseDouble(weightInput);
+        return this._weight;
     }
 
 

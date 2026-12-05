@@ -6,13 +6,16 @@ import com.example.model.WeightLifting;
 
 import static org.junit.Assert.assertEquals;
 
+import java.io.ByteArrayInputStream;
+
 public class WeightLiftingTest {
     UserAccount testUser = new UserAccount("Jane", "jane@example.com","Password1234");
-    WeightLifting weightLifting = new WeightLifting(testUser);
+    
 
     //Normal test to ensure checkForInt returns accurate value
     @Test 
     public void testCheckForInt(){
+        WeightLifting weightLifting = new WeightLifting(testUser);
         boolean test = weightLifting.checkForInt("3");
         assertEquals(true, test);
     }
@@ -20,6 +23,7 @@ public class WeightLiftingTest {
     //Erroneous test to ensure checkFor Int returns accurate value
     @Test 
     public void erroneusCheckForInt(){
+        WeightLifting weightLifting = new WeightLifting(testUser);
         boolean test = weightLifting.checkForInt("a");
         assertEquals(false, test);
 
@@ -27,15 +31,18 @@ public class WeightLiftingTest {
         assertEquals(false, test);
     }
 
+    //Normal test on getWeightInput to ensure a poaitive integer is accepted
     @Test 
-    public void normalCheckForDouble(){
-        boolean test = weightLifting.checkForDouble("3.5");
-        assertEquals(true, test);
+    public void normalGetWeightInput(){
+        //Sets user input to 5
+        String data = "5";
+        System.setIn(new ByteArrayInputStream(data.getBytes()));
+
+        WeightLifting weightLifting = new WeightLifting(testUser);
+        double test = weightLifting.getWeightInput();
+
+        assertEquals(5, test, 0.001);
     }
 
-    @Test 
-    public void erroneousCheckForDouble(){
-        boolean test = weightLifting.checkForDouble("a");
-        assertEquals(false, test);
-    }
+
 }

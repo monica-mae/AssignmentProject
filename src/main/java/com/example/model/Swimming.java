@@ -101,8 +101,8 @@ public class Swimming extends Exercise implements Speed{
 
     public void logSwimmingExercise(){
         //gets user inputs of pool length and number of laps
-        getLengthInput();
-        getLapsInput();
+        this.poolLength = getLengthInput();
+        this.laps = getLapsInput();
         // Calculates the total distance swam
         double totalDistance = this.poolLength * this.laps;
 
