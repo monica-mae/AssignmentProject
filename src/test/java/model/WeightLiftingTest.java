@@ -44,5 +44,18 @@ public class WeightLiftingTest {
         assertEquals(5, test, 0.001);
     }
 
+    // test on getWeightInput to ensure a poaitive integer is accepted
+    @Test 
+    public void boundaryGetWeightInput(){
+        //Sets user input to 1
+        String data = "1";
+        System.setIn(new ByteArrayInputStream(data.getBytes()));
+
+        WeightLifting weightLifting = new WeightLifting(testUser);
+        double test = weightLifting.getWeightInput();
+
+        assertEquals(1, test, 0.001);
+    }
+
 
 }

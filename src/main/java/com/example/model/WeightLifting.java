@@ -113,9 +113,28 @@ public class WeightLifting extends Exercise{
         return this._weight;
     }
 
+    public Integer getSetsInput(){
+        String setsInput = "";
+        boolean firstAttempt = true;
+
+        //Continuosly asks the user how many sets they did until a valid integer, higher than 0 is entered
+        do{
+            //If it is not the user's first attempt then an error message shows
+            if (!firstAttempt){
+                System.out.println("Invalid number of sets, you must enter a positive integer");
+            }
+
+            System.out.println("How many sets did you do?");
+            setsInput = scanner.nextLine();
+            firstAttempt = false;
+        }while(!checkForInt(setsInput) || Integer.parseInt(setsInput) < 1);
+
+        this._sets = Integer.parseInt(setsInput);
+        return this._sets;
+    }
+
 
     public void getNameInput(){
-        String setsInput = "";
         boolean firstAttempt = true;
 
         do{
@@ -128,32 +147,18 @@ public class WeightLifting extends Exercise{
             firstAttempt = false;
         }while(this._exerciseName.isEmpty());
 
-
-        firstAttempt = true;
-        getWeightInput();
-
-        //Continuosly asks the user how many sets they did until a valid integer is entered
-        do{
-            //If it is not the user's first attempt then an error message shows
-            if (!firstAttempt){
-                System.out.println("Invalid number of sets, you must enter an integer");
-            }
-
-            System.out.println("How many sets did you do?");
-            setsInput = scanner.nextLine();
-            firstAttempt = false;
-        }while(!checkForInt(setsInput));
-
-        this._sets = Integer.parseInt(setsInput);
-
-        getRepsPerSet();
     }
 
     public void logWeightLifting(){
         setExerciseType("Weight Lifting");
         retrieveInfo();
+
+        //Gets input for exercise name, weight, sets and reps
         getNameInput();
-        
+        getWeightInput();
+        getSetsInput();
+        getRepsPerSet();
+
         ObjectNode json = logExercise();
         ExerciseLog exerciseLog = new ExerciseLog();
         exerciseLog.setJsonNode(json);
