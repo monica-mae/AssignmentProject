@@ -76,17 +76,17 @@ public class WeightLifting extends Exercise{
             do{
                 //If it is not the first attempt, then an error message will show
                 if (!firstAttempt){
-                    System.out.println("Invalid number of reps, you must enter an integer");
+                    System.out.println("Invalid number of reps, you must enter a positive integer");
                 }
 
                 //takes input from user
                 repInput = scanner.nextLine();
                 //Updates first attempt to equal false as it's no loger the users' first attempt
                 firstAttempt = false;
-            }while(!checkForInt(repInput)); //Continously runs whilst the inputted value is not an integer
+            }while(!checkForInt(repInput) || Integer.parseInt(repInput) < 1); //Continously runs whilst the inputted value is not an integer
 
             //Adds the inputted reps to the reps array list
-            _reps.add(Integer.parseInt(repInput));
+            this._reps.add(Integer.parseInt(repInput));
         }
     }
 
@@ -113,6 +113,7 @@ public class WeightLifting extends Exercise{
         return this._weight;
     }
 
+    //Gets number of sets input from user
     public Integer getSetsInput(){
         String setsInput = "";
         boolean firstAttempt = true;
@@ -134,6 +135,7 @@ public class WeightLifting extends Exercise{
     }
 
 
+    //Gets exercise name input from user
     public void getNameInput(){
         boolean firstAttempt = true;
 
@@ -149,6 +151,7 @@ public class WeightLifting extends Exercise{
 
     }
 
+    //Calls necesary functions to log a weight lifting exercise
     public void logWeightLifting(){
         setExerciseType("Weight Lifting");
         retrieveInfo();

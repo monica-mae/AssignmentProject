@@ -290,28 +290,20 @@
         {
             "Date": "Sat Dec 12 00:00:00 GMT 2026",
             "Exercise Type": "Swimming",
-            "Duration": "30",
-            "pool length": "0.0",
-            "number of laps": "0.0",
-            "Speed": "0.0 ft/hr",
-            "UserEmail": "sarah@example.com"
-        },
-        {
-            "Date": "Sat Dec 12 00:00:00 GMT 2026",
-            "Exercise Type": "Swimming",
-            "Duration": "5",
-            "pool length": "0.0",
-            "number of laps": "0.0",
-            "Speed": "0.0 ft/hr",
-            "UserEmail": "sarah@example.com"
-        },
-        {
-            "Date": "Sat Dec 12 00:00:00 GMT 2026",
-            "Exercise Type": "Swimming",
             "Duration": "5",
             "pool length": "20.0",
             "number of laps": "3.0",
             "Speed": "720.0 ft/hr",
+            "UserEmail": "sarah@example.com"
+        },
+        {
+            "Date": "Sat Dec 12 00:00:00 GMT 2026",
+            "Exercise Type": "Weight Lifting",
+            "Duration": "5",
+            "Name": "squats",
+            "Weight": "10.0 kg",
+            "Sets": "3",
+            "Reps/set": "[3, 1, 5]",
             "UserEmail": "sarah@example.com"
         }
     ]
