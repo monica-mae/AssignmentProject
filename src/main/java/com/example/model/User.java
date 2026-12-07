@@ -113,8 +113,8 @@ public class User {
         
     }
 
-    //Capitalise first letters of each word in a string eg: jane doe -> Jane Doe / jAne dOe -> Jane Doe
-    public String capitaliseFirstLetter(String s){
+    //Capitalise first letters of each name  eg: jane doe -> Jane Doe / jAne dOe -> Jane Doe
+    public String capitaliseName(String s){
         //String used to store the capitalised name
         String capitalisedName = "";
 
@@ -154,7 +154,7 @@ public class User {
             //Checks if inputted name contains a number or is empty, if yes, user will be asked to input name again
         } while(name.matches(".*\\d.*") || name.replace(" ", "").isEmpty()); 
 
-        return capitaliseFirstLetter(name);
+        return capitaliseName(name);
     }
 
     //Retrieves user's email address + validates it to ensure the email is in a valid email format

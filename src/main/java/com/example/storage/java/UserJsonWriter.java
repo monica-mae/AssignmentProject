@@ -20,7 +20,6 @@ public class UserJsonWriter {
 
     //Adds new user to User.json
     public UserAccount jsonWriter(String name, String email, String password) throws IOException{
-        System.out.println(password);
         ObjectMapper objectMapper = new ObjectMapper();
         //ArrayNode to store all user info
         ArrayNode users = objectMapper.createArrayNode();

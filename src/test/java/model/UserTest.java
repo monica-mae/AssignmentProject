@@ -8,10 +8,10 @@ import static org.junit.Assert.assertEquals;
 public class UserTest {
     User user = new User();
 
-    //test capitaliseFirstLetter() to ensure the string is capitalsied correctlty
+    //test capitaliseName() to ensure the string is capitalsied correctlty
     @Test 
-    public void testCapitaliseFirstLetter(){
-        String s = user.capitaliseFirstLetter("john doe");
+    public void testCapitaliseName(){
+        String s = user.capitaliseName("john doe");
         assertEquals("John Doe", s);
     }
 

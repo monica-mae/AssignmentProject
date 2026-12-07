@@ -68,16 +68,12 @@ public abstract class Exercise {
 
             _date = LocalDate.parse(scanner.nextLine(), formatter);
 
-            System.out.println(_date);
-
-            System.out.println(_date);
-
-            return _date;
             }
-        catch (Exception e) {
-            System.out.println("Invalid date format. Please enter the date in YYYY/MM/DD format.");
-            getExerciseDate(); //Restarts the process if an invalid date has been inputted
-        }
+            catch (Exception e) {
+
+                System.out.println("Invalid date format. Please enter the date in YYYY/MM/DD format.");
+                return getExerciseDate(); //Restarts the process if an invalid date has been inputted
+            }
 
         return _date;
     }
