@@ -36,7 +36,7 @@ public class UserAccount {
         return _password;
     }
 
-public void setPassword(String password){
+    public void setPassword(String password){
         this._password = password;
     }
 

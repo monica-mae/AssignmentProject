@@ -7,6 +7,7 @@ public class Main{
 
     public static void main(String[] args) {
         Main main = new Main();
+        
 
         //Runs sign up function from user and assigns the returned user to currentUser
         // User user = new User();
@@ -16,12 +17,13 @@ public class Main{
 
         //Asks user if they would like to log a new exercise or view their exercise history
         System.out.println("What would you like to do?");
+        Scanner scanner = new Scanner(System.in);
         String userOption = main.checkUserOption(new HashMap<String, String>() {
             {
                 put("1", "Log new exercise");
                 put("2" , "View exercise history");
             }
-        });
+        },scanner);
 
         int option = Integer.parseInt(userOption);
 
@@ -66,16 +68,16 @@ public class Main{
 
         System.out.println("What type of exercise would you like to log?");
 
-        String exerciseType = this.checkUserOption(exerciseTypes);
+        Scanner scanner = new Scanner(System.in);
+        String exerciseType = this.checkUserOption(exerciseTypes,scanner);
         System.out.println("Exercise type selected: " + exerciseType);
 
         return exerciseTypes.get(exerciseType);
     }
 
     // reusable function to check for user option 
-    public String checkUserOption(HashMap<String, String> options) 
+    public String checkUserOption(HashMap<String, String> options, Scanner scanner) 
     {
-        Scanner scanner = new Scanner(System.in);
         Boolean firstAttempt = true;
         String option;
 

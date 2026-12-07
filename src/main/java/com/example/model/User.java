@@ -28,13 +28,15 @@ public class User {
         HashMap<String, String> signInOptions = new HashMap<>();
         signInOptions.put("1", "Sign into existing account");
         signInOptions.put("2", "Create new account");
-        String option = main.checkUserOption(signInOptions);
+        String option = main.checkUserOption(signInOptions, scanner);
+        System.out.println(option);
 
         //Selection on user option, if 1 is selected then signIn is called
         if (option.equals("1")) {
             userAccount = signIn();
         //if 1 is not selected then createAccount is called
         } else {
+            System.out.println(option);
             userAccount = createAccount();
         }
 

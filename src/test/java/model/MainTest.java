@@ -6,6 +6,7 @@ import com.example.model.Main;
 import static org.junit.Assert.assertEquals;
 import java.io.ByteArrayInputStream;
 import java.util.HashMap;
+import java.util.Scanner;
 
 
 public class MainTest {
@@ -53,7 +54,8 @@ public class MainTest {
         System.setIn(new ByteArrayInputStream(data.getBytes()));
 
         Main main = new Main();
-        String result = main.checkUserOption(exerciseTypes);
+        Scanner scanner = new Scanner(System.in);
+        String result = main.checkUserOption(exerciseTypes,scanner);
 
         //Checks that when 2 is inputted, "2" is returned
         assertEquals("2", result);
@@ -71,7 +73,8 @@ public class MainTest {
         System.setIn(new ByteArrayInputStream(data.getBytes()));
 
         Main main = new Main();
-        String result = main.checkUserOption(exerciseTypes);
+        Scanner scanner = new Scanner(System.in);
+        String result = main.checkUserOption(exerciseTypes,scanner);
 
         //Checks that when 3 is inputted, "3" is returned
         assertEquals("3", result);
