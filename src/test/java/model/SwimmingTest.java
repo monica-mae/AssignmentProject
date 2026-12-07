@@ -61,6 +61,7 @@ public class SwimmingTest {
         assertEquals(1, result, 0.001);
     }
 
+    //Normal test to verify that a user can input a number of laps
     @Test 
     public void testGetLaps(){
         //Sets user input for function
@@ -78,6 +79,7 @@ public class SwimmingTest {
         assertEquals(10, result, 0.001);
     }
 
+    //Boundary test to verify that a user can input 1 for number of laps
     @Test 
     public void boundaryGetLaps(){
         //Sets user input for function

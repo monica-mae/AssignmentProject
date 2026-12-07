@@ -66,7 +66,7 @@ public class WeightLifting extends Exercise{
 
     //Functions
 
-    public void getRepsPerSet(){
+    public ArrayList<Integer> getRepsPerSet(){
         boolean firstAttempt = true;
         //Loops through the number of sets to ask how many reps they did in each
         for (int i = 0; i < _sets; i++){
@@ -88,6 +88,7 @@ public class WeightLifting extends Exercise{
             //Adds the inputted reps to the reps array list
             this._reps.add(Integer.parseInt(repInput));
         }
+        return this._reps;
     }
 
     //gets weight from user, continuously asks until a valid double is entered
@@ -136,7 +137,7 @@ public class WeightLifting extends Exercise{
 
 
     //Gets exercise name input from user
-    public void getNameInput(){
+    public String getNameInput(){
         boolean firstAttempt = true;
 
         do{
@@ -147,7 +148,9 @@ public class WeightLifting extends Exercise{
             System.out.println("Please enter the weight lifting exercise (eg, squats)");
             this._exerciseName = scanner.nextLine();
             firstAttempt = false;
-        }while(this._exerciseName.isEmpty());
+        }while(this._exerciseName.replace(" ", "").isEmpty()); 
+
+        return this._exerciseName;
 
     }
 

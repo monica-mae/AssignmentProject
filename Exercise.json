@@ -138,6 +138,16 @@
             "number of laps": "5.0",
             "Speed": "1800.0 ft/hr",
             "UserEmail": "sarah@example.com"
+        },
+        {
+            "Date": "2026-12-12",
+            "Exercise Type": "Weight Lifting",
+            "Duration": "30",
+            "Name": "squats",
+            "Weight": "5.0 kg",
+            "Sets": "3",
+            "Reps/set": "[10, 12, 8]",
+            "UserEmail": "sarah@example.com"
         }
     ]
 }

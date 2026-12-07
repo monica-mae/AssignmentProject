@@ -1,29 +1,30 @@
 package model;
 
-
 import org.junit.Test;
-
 import com.example.model.Exercise;
-
 import static org.junit.Assert.assertEquals;
-
 import java.io.ByteArrayInputStream;
-import java.util.Date;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class ExerciseTest {
-//    @Test 
-//    public void testGetExerciseDate(){
-//         //Sets user input to 2026/12/11
-//         String data = "2026/12/11";
-//         System.setIn(new ByteArrayInputStream(data.getBytes()));
+    //Tests exercise.getExerciseDate to ensure it correctly returns the expected date
+   @Test 
+   public void testGetExerciseDate(){
+        //Sets user input to 2026/12/11
+        String data = "2026/12/11";
+        System.setIn(new ByteArrayInputStream(data.getBytes()));
 
-//         Exercise exercise = new Exercise() {};
-//         Date result = exercise.getExerciseDate();
-//         Date expected = new Date("2026/12/11");
+        Exercise exercise = new Exercise() {};
+        LocalDate result = exercise.getExerciseDate();
 
-//         //Checks thats when 2026/12/11 is inputted, the date value is returned" is returned
-//         assertEquals(expected, result);
-//    }
+        //Creates expected date to be returned
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
+        LocalDate expected = LocalDate.parse("2026/12/11", formatter);
+
+        //Checks thats when 2026/12/11 is inputted, the date value is returned" is returned
+        assertEquals(expected, result);
+   }
 
    @Test 
    public void testGetExerciseDuration(){
@@ -52,19 +53,41 @@ public class ExerciseTest {
         assertEquals(1, result);
    }
 
-     @Test 
+   //Normal test to ensure checkForDouble returns expected value
+    @Test 
     public void normalCheckForDouble(){
         Exercise exercise = new Exercise() {};
         boolean test = exercise.checkForDouble("3.5");
         assertEquals(true, test);
     }
 
+    //Erroneous test to ensure checkForDouble returns expected value
     @Test 
     public void erroneousCheckForDouble(){
         Exercise exercise = new Exercise() {};
         boolean test = exercise.checkForDouble("a");
         assertEquals(false, test);
     }
+
+    //Normal test to ensure checkForInt returns expected value
+    @Test 
+    public void testCheckForInt(){
+        Exercise exercise = new Exercise() {};
+        boolean test = exercise.checkForInt("3");
+        assertEquals(true, test);
+    }
+
+    //Erroneous test to ensure checkForInt returns expected value
+    @Test 
+    public void erroneusCheckForInt(){
+        Exercise exercise = new Exercise() {};
+        boolean test = exercise.checkForInt("a");
+        assertEquals(false, test);
+
+        test = exercise.checkForInt("3.5");
+        assertEquals(false, test);
+    }
+
 
    
 

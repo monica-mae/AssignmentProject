@@ -25,21 +25,6 @@ public class RunningTest {
         assertEquals(10.0, speed, 0.001);
     }
 
-    //Normal test to check checkForDouble() works correctly
-    @Test 
-    public void normalCheckForDouble(){
-        Running running = new Running(testUser);
-        boolean test = running.checkForDouble("2.6");
-        assertEquals(true, test);
-    }
-
-    //Erroneous test to check checkForDouble() returns false when a character is inputted
-    @Test 
-    public void erroneousCheckForDouble(){
-        Running running = new Running(testUser);
-        boolean test = running.checkForDouble("s");
-        assertEquals(false, test);
-    }
 
     //Normal test to check that getDistanceInput() correclty returns a double of the inputted value
     @Test 

@@ -53,9 +53,7 @@ public class ExerciseHistory {
 
 
     //Functions
-
-
-
+    
     //Takes info and creates an instance of Running class and adds to ArrayList
     public void createRunningArray(JsonNode log, LocalDate date, Duration duration){
         //gets speed, removes quotation marks and unit and converts to double
