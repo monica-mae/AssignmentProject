@@ -48,8 +48,9 @@ public abstract class Exercise {
     }
 
     //Checks a user input to ensure it can be converted to a double
+    //This function is a reusable function, used by Exercise and it's extended classes as many inputs require type check validation
     public boolean checkForDouble(String userInput){
-        try{
+        try{ //Uses a try catch statement to prevent the system from crashing if a double has not been inputted
             Double.parseDouble(userInput);
         }
         catch(Exception e){
@@ -58,16 +59,27 @@ public abstract class Exercise {
         return true;
     }
 
+    //Checks a user input to ensure it can be converted to an integer
+    //This function is a reusable function, used by Exercise and it's extended classes as many inputs require type check validation
+    public boolean checkForInt(String userInput){
+        try{ //Uses a try catch statement to prevent the system from crashing if an integer has not been inputted
+            Integer.parseInt(userInput);
+        }
+        catch(Exception e){
+            return false;
+        }   
+        return true;
+        }
+
     //Asks user to input the date of the exercise 
     public LocalDate getExerciseDate() {
         
         System.out.println("Please enter the date of the exercise (YYYY/MM/DD):");
 
-            try{
+            try{ //uses a try catch statement to prevent the system from crashing if an invalid date format has been inputted
+            //Trys to convert the input to a LocalDate format, using the format of yyyy/mm/dd
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
-
             _date = LocalDate.parse(scanner.nextLine(), formatter);
-
             }
             catch (Exception e) {
 
@@ -78,25 +90,16 @@ public abstract class Exercise {
         return _date;
     }
 
-    //Checks a user input to ensure it can be converted to an integer
-        public boolean checkForInt(String userInput){
-            try{
-                Integer.parseInt(userInput);
-            }
-            catch(Exception e){
-                return false;
-            }   
-            return true;
-        }
-
     //Asks user to input the duration of the exercise
     public int getExerciseDuration() {  
         boolean firstAttempt = true;
         String durationInput;
 
+        
         //Continously asks user to input duration whilst duration is less than 1 or cannot be converted to an integer
-        do {
-            //If it is not the user's first attempt, an error message is displayed
+        //Function makes use of a do-while loop to ensure code always runs atleast once to take user input
+        do { 
+            //If it is not the user's first attempt, an error message is displayed. This helps to improve usability and the flow of the system.
             if (!firstAttempt){
                 System.out.println("That is not a valid duration, please ensure you enter a whole number between 1 and 1000");
             }

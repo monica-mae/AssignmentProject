@@ -2,8 +2,13 @@ package model;
 
 import org.junit.Test;
 import com.example.model.Exercise;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import static org.junit.Assert.assertEquals;
 import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.time.Duration;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
@@ -102,6 +107,45 @@ public class ExerciseTest {
         assertEquals(false, test);
     }
 
+    //Tests logExercise function to ensure it correctly creates a jsonNode of the inputted information
+    @Test
+    public void testLogExercise() throws IOException{
+
+        //Creates expected jsonNode to be returned
+        ObjectMapper mapper = new ObjectMapper();
+
+        //test data to be used
+        String json = """
+        {
+            "Date": "2026-12-05",
+            "Exercise Type": "test",
+            "Duration": "30"
+        }
+                """;
+
+        //Converts json string to jsonNode
+        JsonNode log = mapper.readTree(json);
+
+        Exercise exercise = new Exercise() {};
+
+        //Sets exercise date
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
+        LocalDate date = LocalDate.parse("2026/12/05", formatter);
+        exercise.setDate(date);
+
+        //Sets exercise duration
+        Duration duration = Duration.ofMinutes(30);
+        exercise.setDuration(duration);
+
+        //Sets exercise type
+        exercise.setExerciseType("test");
+
+        JsonNode result = exercise.logExercise();
+
+        //Compares expected json node to actual json node
+        assertEquals(log, result);
+
+    }
 
    
 
