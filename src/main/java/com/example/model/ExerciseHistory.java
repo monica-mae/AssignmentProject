@@ -56,22 +56,21 @@ public class ExerciseHistory {
 
     //Functions
 
-    //Takes info and creates an instance of Running class and adds to ArrayList
+    //Creates new running object using extracted information from json and adds to runningHistory ArrayList
     public void createRunningArray(JsonNode log, LocalDate date, Duration duration){
         //gets speed, removes quotation marks and unit and converts to double
         String speedString = log.get("Speed").toString().replace("\"", "").split(" ")[0];
         Double speed = Double.parseDouble(speedString);
                    
-        //Gets distance and formats it into a double
+        //Gets distance and converts from string to double
         String distanceString = log.get("Distance").toString().replace("\"", "");
         Double distance = Double.parseDouble(distanceString);
 
-        //Creates object of running and adds to arraylist
         Running running = new Running(date, duration, distance, speed);
         runningHistory.add(running);
     }
 
-    //takes info and creates an instance of Swimming and adds to ArrayList
+    //Creates new swimming object using extracted information from json and adds to swimmingHistory ArrayList
     public void createSwimmingArray(JsonNode log, LocalDate date, Duration duration){
         //gets speed, removes quotation marks and unit and converts to double
         String speedString = log.get("Speed").toString().replace("\"", "").split(" ")[0];
@@ -85,32 +84,37 @@ public class ExerciseHistory {
         String lapsString = log.get("number of laps").toString().replace("\"", "");
         Double laps = Double.parseDouble(lapsString);
 
-        //Creates object of swimming and adds to array list
         Swimming swimming = new Swimming(date,duration,poolLength,laps,speed);
         swimmingHistory.add(swimming);
     }
 
+    //extracts reps from list in json and converts to ArrayList<Integer> to ensure consistency with WeightLifting.getReps()
+    public ArrayList<Integer> retrieveReps(String repsString){
+        ArrayList<Integer> reps = new ArrayList<>();
+        String[] repsStringArray = repsString.split(",");
+        
+        for (String s : repsStringArray){ //Used for-each loop to directly access each element without needing index
+            reps.add(Integer.parseInt(s));
+        }
 
+        return reps;
+    }
+
+
+    //Creates new WeightLifting object using extracted information from json and adds to weightsHistory ArrayList
     public void createWeightsArray(JsonNode log, LocalDate date, Duration duration){
-        //Retreives the exercise name from the JSON object
+        //Extracts exercise name
         String name = log.get("Name").toString().replace("\"", "");
 
         //Retrieves number of sets from JSON object and converts it to integer
         String setsString = log.get("Sets").toString().replace("\"", "");
         int sets = Integer.parseInt(setsString);
         
-        //Retrieves the number of reps from JSON object
+        //Extracts the number of reps and removes square brackes
         String repsString = log.get("Reps/set").toString().replace("\"", "");
-        //Removes the square brackets from the string
         repsString = repsString.replace("[", "").replace("]","").replace(" ","");
-        //Creates an array list to store each set of reps
-        ArrayList<Integer> reps = new ArrayList<>();
-        //String array to store each number of reps
-        String[] repsStringArray = repsString.split(",");
-        //Loops through the strign array, converting each string to an integer and adding it to reps arraylist
-        for (String s : repsStringArray){
-            reps.add(Integer.parseInt(s));
-        }
+
+        ArrayList<Integer> reps = retrieveReps(repsString);
 
         //Gets weight from JSON object and converts it to double
         String weightString = log.get("Weight").toString().replace("\"", "").split(" ")[0];
@@ -148,17 +152,16 @@ public class ExerciseHistory {
                 String d = log.get("Duration").toString().replace("\"", "");
                 Duration duration = Duration.ofMinutes(Integer.parseInt(d));
 
-                //If it is a running exercise, it is added to the running array
+                
+                //Selection on Exercise Type to add to corresponding array
                 if (log.get("Exercise Type").toString().replace("\"", "").equals("Running")){
                     createRunningArray(log, date, duration);
                 }
 
-                //if it is a swimming exercise, it is added to the swimming array
                 else if (log.get("Exercise Type").toString().replace("\"", "").equals("Swimming")){
                     createSwimmingArray(log, date, duration);
                 }
 
-                //If it is a weight lifting exercise, it is added to the weights array
                 else if (log.get("Exercise Type").toString().replace("\"", "").equals("Weight Lifting")){
                     createWeightsArray(log, date, duration);
                 }
