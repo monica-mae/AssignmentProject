@@ -107,7 +107,7 @@ public class WeightLifting extends Exercise{
             weightInput = scanner.nextLine();
             //Sets firstAttempt to false as user is no longer on their first attempt
             firstAttempt = false;
-        }while(!checkForDouble(weightInput) || Double.parseDouble(weightInput) < 1 || Integer.parseInt(weightInput) > 1000
+        }while(!checkForDouble(weightInput) || Double.parseDouble(weightInput) < 1 || Double.parseDouble(weightInput) > 1000
         || Double.isNaN(Double.parseDouble(weightInput))); //Continously runs whilst the inputted value is not a valid double, between 1 and 1000
 
         //Converts the inputted value to a double and sets this.weight to it
