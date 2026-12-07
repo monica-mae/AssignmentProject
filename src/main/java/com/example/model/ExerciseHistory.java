@@ -58,6 +58,7 @@ public class ExerciseHistory {
 
     //Takes info and creates an instance of Running class and adds to ArrayList
     public void createRunningArray(JsonNode log, LocalDate date, Duration duration){
+        System.out.println(log);
         //gets speed, removes quotation marks and unit and converts to double
         String speedString = log.get("Speed").toString().replace("\"", "").split(" ")[0];
         Double speed = Double.parseDouble(speedString);
