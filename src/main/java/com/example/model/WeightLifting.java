@@ -10,7 +10,8 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 public class WeightLifting extends Exercise{
     //parameters
     private String _exerciseName;
-    private ArrayList<Integer> _reps = new ArrayList<Integer>();
+    //Used arrayList to store reps as the size is undertimined at this point
+    private ArrayList<Integer> _reps = new ArrayList<Integer>(); 
     private int _sets;
     private double _weight;
     private UserAccount _user;
@@ -69,21 +70,23 @@ public class WeightLifting extends Exercise{
     public ArrayList<Integer> getRepsPerSet(){
         boolean firstAttempt = true;
         //Loops through the number of sets to ask how many reps they did in each
-        for (int i = 0; i < _sets; i++){
+        for (int i = 0; i < _sets; i++){ //Used for loop as index is necessary to output the number of each set
             firstAttempt = true;
             String repInput;
             System.out.println("How many reps did you do in set " + (i+1));
-            do{
+            do{ //Nested do while loop to run code atleast once and continue running until valid rep is inputted
                 //If it is not the first attempt, then an error message will show
-                if (!firstAttempt){
+
+                if (!firstAttempt){ //This helps to improve system usability and flow
                     System.out.println("Invalid number of reps, you must enter a positive integer between 1 and 1000");
                 }
 
                 //takes input from user
                 repInput = scanner.nextLine();
-                //Updates first attempt to equal false as it's no loger the users' first attempt
+                //Updates first attempt to equal false as it's no longer the users' first attempt
                 firstAttempt = false;
-            }while(!checkForInt(repInput) || Integer.parseInt(repInput) < 1 || Integer.parseInt(repInput) > 1000); //Continously runs whilst the inputted value is not an integer between 1 and 1000
+            }while(!checkForInt(repInput) || Integer.parseInt(repInput) < 1 
+            || Integer.parseInt(repInput) > 1000); //Continously runs whilst the inputted value is not an integer between 1 and 1000
 
             //Adds the inputted reps to the reps array list
             this._reps.add(Integer.parseInt(repInput));
@@ -95,9 +98,10 @@ public class WeightLifting extends Exercise{
     public double getWeightInput(){
         String weightInput = "";
         boolean firstAttempt = true;
-        do{
+        do{ //used do-while loop so that the code runs atleast once and continues to run until a valid weight has been inputted
             //if it's not the first attempt, then error message shows
-            if (!firstAttempt){
+
+            if (!firstAttempt){ //This helps to improve system usability and flow
                 System.out.println("Invalid weight, you must enter a positive number between 1 and 1000");
             } 
 
@@ -121,9 +125,10 @@ public class WeightLifting extends Exercise{
         boolean firstAttempt = true;
 
         //Continuosly asks the user how many sets they did until a valid integer, between 1 and 1000 is entered
-        do{
+        do{ //used do-while loop so that the code runs atleast once and continues to run until a valid number of sets has been inputted
+           
             //If it is not the user's first attempt then an error message shows
-            if (!firstAttempt){
+            if (!firstAttempt){ //This helps to improve system usability and flow
                 System.out.println("Invalid number of sets, you must enter a positive integer between 1 and 1000");
             }
 
@@ -142,8 +147,11 @@ public class WeightLifting extends Exercise{
     public String getNameInput(){
         boolean firstAttempt = true;
 
-        do{
-            if (!firstAttempt){
+        //Continously runs until valid name has been inputted
+        do{ //used do-while loop so that the code runs atleast once and continues to run until a valid number of sets has been inputted
+
+             //If it is not the user's first attempt then an error message shows
+            if (!firstAttempt){ //This helps to improve system usability and flow
                 System.out.println("exercise name must not be blank");
             }
 
@@ -158,8 +166,10 @@ public class WeightLifting extends Exercise{
 
     //Calls necesary functions to log a weight lifting exercise
     public void logWeightLifting(){
-        setExerciseType("Weight Lifting");
-        retrieveInfo();
+        //Sets exercise type in Exercise class
+        super.setExerciseType("Weight Lifting");
+        //Retrieves base information from Exercise class
+        super.retrieveInfo();
 
         //Gets input for exercise name, weight, sets and reps
         getNameInput();
@@ -167,6 +177,7 @@ public class WeightLifting extends Exercise{
         getSetsInput();
         getRepsPerSet();
 
+        //Creates json object storing exercise information and passes it to ExerciseLog class
         ObjectNode json = logExercise();
         ExerciseLog exerciseLog = new ExerciseLog();
         exerciseLog.setJsonNode(json);
@@ -176,6 +187,7 @@ public class WeightLifting extends Exercise{
     }
 
 
+    //Polymorphism on logExercise to add inputted information as Weightlifting extends Exercise but needs to save additional information
     @Override
     public ObjectNode logExercise() {
         ObjectNode jsonNode = super.logExercise();

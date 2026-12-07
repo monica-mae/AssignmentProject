@@ -54,13 +54,14 @@ public class Swimming extends Exercise implements Speed{
     public double getLengthInput(){
         String lengthInput = "";
         boolean firstAttempt = true;
-        do{
+        do{ //used a do-while loop so the code always runs atleast once to take a user input and continues to run until input is valid 
             //if the user has attempted to input length more than once, an error message will show
-            if (!firstAttempt){
+            if (!firstAttempt){ //this helps to improve system usability and flow
                 System.out.println("Invalid pool length, you must enter a number between 1 and 1000");
             } 
             
             System.out.println("Enter the length of the pool (ft):");
+
             //takes user input
             lengthInput = scanner.nextLine();
             firstAttempt = false;
@@ -73,9 +74,9 @@ public class Swimming extends Exercise implements Speed{
     public double getLapsInput(){
         String lapsInput = "";
         boolean firstAttempt = true;
-        do{
+        do{ //used a do-while loop so the code always runs atleast once to take a user input and continues to run until input is valid 
             //if the user has attempted to input laps more than once, an error message will show
-            if (!firstAttempt){
+            if (!firstAttempt){ //this helps to improve system usability and flow
                 System.out.println("Invalid number of laps, you must enter a number between 1 and 1000");
             } 
             
@@ -121,7 +122,7 @@ public class Swimming extends Exercise implements Speed{
     }
 
 
-    //Polymorphism on super class logExercise to add inputted info
+    //Polymorphism on super class logExercise to add inputted info as Swimming extends Exercise and requires more fields to be saved
     @Override
     public ObjectNode logExercise() {
         //Calls logExercise from super class to retrieve basic json

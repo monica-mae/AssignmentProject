@@ -12,6 +12,8 @@ import com.fasterxml.jackson.databind.JsonNode;
 public class ExerciseHistory {
     //parameters
     private UserAccount _user;
+
+    //used ArrayLists to store exercise history instead of typical lists as required length is unknown
     private ArrayList<Running> runningHistory = new ArrayList<Running>();
     private ArrayList<Swimming> swimmingHistory = new ArrayList<Swimming>();
     private ArrayList<WeightLifting> weightsHistory = new ArrayList<WeightLifting>();
@@ -53,7 +55,7 @@ public class ExerciseHistory {
 
 
     //Functions
-    
+
     //Takes info and creates an instance of Running class and adds to ArrayList
     public void createRunningArray(JsonNode log, LocalDate date, Duration duration){
         //gets speed, removes quotation marks and unit and converts to double
@@ -134,14 +136,13 @@ public class ExerciseHistory {
         }
 
         //loops through returned json info and checks if it belongs to the current user
-        for (var log : json.get("Exercise")){
+        //Used foreach loop to iterate over each object in json as it can directly access each element without needing to specify index 
+        for (var log : json.get("Exercise")){ 
             String email = log.get("UserEmail").toString().replace("\"", "");
             if (email.equals(_user.getEmail())){
+
                 //Retrieves the date from each json object and formats it into date
-                //Date date = formatDate(log.get("Date").toString().replace("\"", ""));
-
                 LocalDate date = LocalDate.parse(log.get("Date").toString().replace("\"", ""));
-
 
                 //Retrieves duration from json object and formats it 
                 String d = log.get("Duration").toString().replace("\"", "");
@@ -174,7 +175,8 @@ public class ExerciseHistory {
             System.out.println("You do not have any history of running");
         }
         else{
-            for(Running runningLog : runningHistory){
+            //used foreach loop to iterate over ArrayList as it can directly access each element without needing to specify index
+            for(Running runningLog : runningHistory){ 
                 System.out.println(runningLog);
             }     
         }
@@ -187,6 +189,7 @@ public class ExerciseHistory {
             System.out.println("You do not have any history of swimming");
         }
         else{
+            //used foreach loop to iterate over ArrayList as it can directly access each element without needing to specify index
             for (Swimming swimmingLog : swimmingHistory){
                 System.out.println(swimmingLog);
             }
@@ -200,8 +203,11 @@ public class ExerciseHistory {
             System.out.println("You do not have any history of weight lifting");
         }
         else {
+            //used foreach loop to iterate over ArrayList as it can directly access each element without needing to specify index
             for (WeightLifting weightsLog : weightsHistory){
                 System.out.println(weightsLog);
+
+                //Nested for loop to output reps, chose for loop over foreach because index is needed to output the set number
                 for (int i = 0; i < weightsLog.getSets(); i++){
                     System.out.println("Set " + (i+1) + " - " + weightsLog.getReps().get(i) + " reps");
                 }
@@ -210,7 +216,7 @@ public class ExerciseHistory {
         }
     }
 
-    //Allows user tot decide which exercise type they would like to view their history for
+    //Allows user to decide which exercise type they would like to view their history for
     public void selectExerciseType(){
         Scanner scanner = new Scanner(System.in);
         System.out.println("Would you like to view you history of running (1), swimming (2) or weight lifting (3)?");
@@ -228,7 +234,7 @@ public class ExerciseHistory {
         }
         else{
             System.out.println("That is not a valid option");
-            selectExerciseType();
+            selectExerciseType(); //Recursively calls function again to re-ask user input
         }
     }
 }

@@ -1,17 +1,17 @@
 # Exercise Tracker
 
 ## Description
-Java console application that allows users to record their exercise
+    Java console application that allows users to record their exercise
 
 ## Key feautes
-- Sign up
-- Log exercise (Choice of running, swimming or weight lifting)
-- Save exercise to Exercise.json
-- View exercise history
+    - Sign up
+    - Log exercise (Choice of running, swimming or weight lifting)
+    - Save exercise to Exercise.json
+    - View exercise history
 
 ## Installation
-To run this project, you must have a JDK installed and Maven.
-With help installing requirements, follow this tutorial: https://maven.apache.org/install.html
+    To run this project, you must have a JDK installed and Maven.
+    With help installing requirements, follow this tutorial: https://maven.apache.org/install.html
 
 ## How to run the project
 If you're using VS Code:
@@ -27,8 +27,18 @@ If you would like to run the project from the terminal:
     2. Run "mvn test"
 
 ## Data files
+    The system uses json files to store data so that users can save their accounts and exercise history. This prevents data from being lost when the user leaves the system.
+
     - User.json stores all user accounts
     - Exercise.json stores all exercise records logged by users
+
+## OOP Principles
+    This system uses Objected-oriented programming to organise and structure the code using objects. This helps to improve code-reusability and structure accross the system.
+
+    The Exercise class is an abstract class that stores data and functionality that would be necessary for all types of exercise.
+    Running, Swimming and WeightLifting all inherit from Exercise and use a combination of their own functionality and polymorphism.
+    
+    This design structure has optimised security through abstraction and encapsulation and improved scalability in future.
 
 ## Version control 
     You can access the github repository for this project using https://github.com/monica-mae/AssignmentProject

@@ -58,8 +58,10 @@ public class Running extends Exercise implements Speed{
     public double getDistanceInput(){
         String distanceInput = "";
         boolean firstAttempt = true;
+        //used do-while loop so the code block always runs atleast 1 to take user input and continuously runs until a valid value is inputted
         do{
             //if the user has attempted to input distance more than once, an error message will show
+            //This helps to improve system usability and flow
             if (!firstAttempt){
                 System.out.println("Invalid distance, you must enter a number between 1 and 1000");
             } 
@@ -73,18 +75,23 @@ public class Running extends Exercise implements Speed{
         return Double.parseDouble(distanceInput);
     }
 
-    //Gets necesary user inputs, outputs the running exercise and passes the info to ExerciseLog class to be logged
+    //Gets necesary user inputs and passes the info to ExerciseLog class to be logged
     public void logRunningExercise(Duration duration) {
+        //takes user inputs
         distance = getDistanceInput();
         speed = calculateSpeed(distance, duration);
-        System.out.println("Running exercise logged: Distance = " + distance + " km, Speed = " + speed + " km/h");
+
+        //Creates Json object to be logged
         ObjectNode json = logExercise();
         ExerciseLog exerciseLog = new ExerciseLog();
         exerciseLog.setJsonNode(json);
         exerciseLog.logJson();
+
+        //outputs exercise
+        System.out.println("Running exercise logged: Distance = " + distance + " km, Speed = " + speed + " km/h");
     }
 
-    //Polymorphism on logExercise to add inputted information
+    //Polymorphism on logExercise to add inputted information as Running extends exercise and requires more fields to be saved
     @Override
     public ObjectNode logExercise() {
         //Calls logExercise from super class to retrieve basic json
