@@ -64,7 +64,7 @@ public class Swimming extends Exercise implements Speed{
             //takes user input
             lengthInput = scanner.nextLine();
             firstAttempt = false;
-        }while(!checkForDouble(lengthInput) || Double.parseDouble(lengthInput) < 1); // continues to run until a valid double, that is 1 or higher has been inputted
+        }while(!checkForDouble(lengthInput) || Double.parseDouble(lengthInput) < 1 || Double.isNaN(Double.parseDouble(lengthInput))); // continues to run until a valid double, that is 1 or higher has been inputted
         return Double.parseDouble(lengthInput);
     }
 
@@ -82,7 +82,7 @@ public class Swimming extends Exercise implements Speed{
             //takes user input
             lapsInput = scanner.nextLine();
             firstAttempt = false;
-        }while(!checkForDouble(lapsInput) || Double.parseDouble(lapsInput) < 1); // continues to run until a valid double, that is 1 or higher has been inputted
+        }while(!checkForDouble(lapsInput) || Double.parseDouble(lapsInput) < 1 || Double.isNaN(Double.parseDouble(lapsInput))); // continues to run until a valid double, that is 1 or higher has been inputted
         return Double.parseDouble(lapsInput);
     }
 

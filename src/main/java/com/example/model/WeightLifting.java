@@ -106,7 +106,7 @@ public class WeightLifting extends Exercise{
             weightInput = scanner.nextLine();
             //Sets firstAttempt to false as user is no longer on their first attempt
             firstAttempt = false;
-        }while(!checkForDouble(weightInput) || Double.parseDouble(weightInput) < 0); //Continously runs whilst the inputted value is not a double
+        }while(!checkForDouble(weightInput) || Double.parseDouble(weightInput) < 1 || Double.isNaN(Double.parseDouble(weightInput))); //Continously runs whilst the inputted value is not a valid double, higher than 0
 
         //Converts the inputted value to a double and sets this.weight to it
         this._weight = Double.parseDouble(weightInput);
@@ -128,7 +128,7 @@ public class WeightLifting extends Exercise{
             System.out.println("How many sets did you do?");
             setsInput = scanner.nextLine();
             firstAttempt = false;
-        }while(!checkForInt(setsInput) || Integer.parseInt(setsInput) < 1);
+        }while(!checkForInt(setsInput) || Integer.parseInt(setsInput) < 1|| Double.isNaN(Double.parseDouble(setsInput))); //Continously runs whilst the inputted value is not a valid integer, higher than 0
 
         this._sets = Integer.parseInt(setsInput);
         return this._sets;
