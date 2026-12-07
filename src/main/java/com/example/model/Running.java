@@ -68,7 +68,7 @@ public class Running extends Exercise implements Speed{
             //takes user input
             distanceInput = scanner.nextLine();
             firstAttempt = false;
-        }while(!checkForDouble(distanceInput) || Double.parseDouble(distanceInput) < 1); // continues to run until a valid double has been inputted
+        }while(!checkForDouble(distanceInput) || Double.parseDouble(distanceInput) < 1 || Double.isNaN(Double.parseDouble(distanceInput))); // continues to run until a valid double has been inputted
         return Double.parseDouble(distanceInput);
     }
 
