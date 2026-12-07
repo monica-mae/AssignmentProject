@@ -37,14 +37,25 @@ public class RunningTest {
         assertEquals(5.4, test,0.001);
     }
 
-    //Boundary test to check that getDistanceInput() correclty returns a double of the inputted value when 1 is inputted
+    //Boundary test to check that getDistanceInput() correclty returns a double of the inputted value when 1 (The lower boundary) is inputted
     @Test 
-    public void boundaryGetDistanceInput(){
+    public void lowerBoundaryGetDistance(){
         String data = "1";
         System.setIn(new ByteArrayInputStream(data.getBytes()));
 
         Running running = new Running(testUser);
         double test = running.getDistanceInput();
         assertEquals(1, test,0.001);
+    }
+
+    //Boundary test to check that getDistanceInput() correclty returns a double of the inputted value when 1000 (The upper boundary) is inputted
+    @Test 
+    public void upperBoundaryGetDistance(){
+        String data = "1000";
+        System.setIn(new ByteArrayInputStream(data.getBytes()));
+
+        Running running = new Running(testUser);
+        double test = running.getDistanceInput();
+        assertEquals(1000, test,0.001);
     }
 }

@@ -39,9 +39,9 @@ public class ExerciseTest {
         assertEquals(30, result);
    }
 
-   //Boundary test to ensure 1 is accepted by getExerciseDuration
+   //Boundary test to ensure 1 (the lower boundary) is accepted by getExerciseDuration
    @Test 
-   public void boundaryGetExerciseDuration(){
+   public void lowerBoundaryGetDuration(){
         //Sets user input to 1
         String data = "1";
         System.setIn(new ByteArrayInputStream(data.getBytes()));
@@ -51,6 +51,20 @@ public class ExerciseTest {
     
         //Checks thats when 1 is inputted, an integer of 1 is returned
         assertEquals(1, result);
+   }
+
+    //Boundary test to ensure 1000 (the upper boundary) is accepted by getExerciseDuration
+   @Test 
+   public void upperBoundaryGetDuration(){
+        //Sets user input to 1000
+        String data = "1000";
+        System.setIn(new ByteArrayInputStream(data.getBytes()));
+
+        Exercise exercise = new Exercise() {};
+        int result = exercise.getExerciseDuration();
+    
+        //Checks thats when 1000 is inputted, an integer of 1000 is returned
+        assertEquals(1000, result);
    }
 
    //Normal test to ensure checkForDouble returns expected value

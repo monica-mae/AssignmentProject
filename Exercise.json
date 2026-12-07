@@ -148,6 +148,23 @@
             "Sets": "3",
             "Reps/set": "[10, 12, 8]",
             "UserEmail": "sarah@example.com"
+        },
+        {
+            "Date": "2026-11-11",
+            "Exercise Type": "Running",
+            "Duration": "30",
+            "Distance": "5.0",
+            "Speed": "10.0 km/h",
+            "UserEmail": "sarah@example.com"
+        },
+        {
+            "Date": "2026-11-11",
+            "Exercise Type": "Swimming",
+            "Duration": "3",
+            "pool length": "30.0",
+            "number of laps": "3.0",
+            "Speed": "1800.0 ft/hr",
+            "UserEmail": "sarah@example.com"
         }
     ]
 }

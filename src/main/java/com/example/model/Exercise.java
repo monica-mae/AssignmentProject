@@ -98,14 +98,14 @@ public abstract class Exercise {
         do {
             //If it is not the user's first attempt, an error message is displayed
             if (!firstAttempt){
-                System.out.println("That is not a valid duration, please ensure you enter a whole number that is higher than 1");
+                System.out.println("That is not a valid duration, please ensure you enter a whole number between 1 and 1000");
             }
             //takes user input
             System.out.println("Please enter the duration of the exercise in minutes:");
             durationInput = scanner.nextLine();
             //Sets first attempt to false
             firstAttempt = false;
-        } while(!checkForInt(durationInput) || Integer.parseInt(durationInput) < 1);
+        } while(!checkForInt(durationInput) || Integer.parseInt(durationInput) < 1 || Integer.parseInt(durationInput) > 1000);
 
         //Converts input to duration data type
         Duration duration = Duration.ofMinutes(Integer.parseInt(durationInput));

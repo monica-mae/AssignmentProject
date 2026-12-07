@@ -76,14 +76,14 @@ public class WeightLifting extends Exercise{
             do{
                 //If it is not the first attempt, then an error message will show
                 if (!firstAttempt){
-                    System.out.println("Invalid number of reps, you must enter a positive integer");
+                    System.out.println("Invalid number of reps, you must enter a positive integer between 1 and 1000");
                 }
 
                 //takes input from user
                 repInput = scanner.nextLine();
                 //Updates first attempt to equal false as it's no loger the users' first attempt
                 firstAttempt = false;
-            }while(!checkForInt(repInput) || Integer.parseInt(repInput) < 1); //Continously runs whilst the inputted value is not an integer
+            }while(!checkForInt(repInput) || Integer.parseInt(repInput) < 1 || Integer.parseInt(repInput) > 1000); //Continously runs whilst the inputted value is not an integer between 1 and 1000
 
             //Adds the inputted reps to the reps array list
             this._reps.add(Integer.parseInt(repInput));
@@ -98,7 +98,7 @@ public class WeightLifting extends Exercise{
         do{
             //if it's not the first attempt, then error message shows
             if (!firstAttempt){
-                System.out.println("Invalid weight, you must enter a positive number");
+                System.out.println("Invalid weight, you must enter a positive number between 1 and 1000");
             } 
 
             //Asks user to input weight
@@ -107,7 +107,8 @@ public class WeightLifting extends Exercise{
             weightInput = scanner.nextLine();
             //Sets firstAttempt to false as user is no longer on their first attempt
             firstAttempt = false;
-        }while(!checkForDouble(weightInput) || Double.parseDouble(weightInput) < 1 || Double.isNaN(Double.parseDouble(weightInput))); //Continously runs whilst the inputted value is not a valid double, higher than 0
+        }while(!checkForDouble(weightInput) || Double.parseDouble(weightInput) < 1 || Integer.parseInt(weightInput) > 1000
+        || Double.isNaN(Double.parseDouble(weightInput))); //Continously runs whilst the inputted value is not a valid double, between 1 and 1000
 
         //Converts the inputted value to a double and sets this.weight to it
         this._weight = Double.parseDouble(weightInput);
@@ -119,17 +120,18 @@ public class WeightLifting extends Exercise{
         String setsInput = "";
         boolean firstAttempt = true;
 
-        //Continuosly asks the user how many sets they did until a valid integer, higher than 0 is entered
+        //Continuosly asks the user how many sets they did until a valid integer, between 1 and 1000 is entered
         do{
             //If it is not the user's first attempt then an error message shows
             if (!firstAttempt){
-                System.out.println("Invalid number of sets, you must enter a positive integer");
+                System.out.println("Invalid number of sets, you must enter a positive integer between 1 and 1000");
             }
 
             System.out.println("How many sets did you do?");
             setsInput = scanner.nextLine();
             firstAttempt = false;
-        }while(!checkForInt(setsInput) || Integer.parseInt(setsInput) < 1|| Double.isNaN(Double.parseDouble(setsInput))); //Continously runs whilst the inputted value is not a valid integer, higher than 0
+        }while(!checkForInt(setsInput) || Integer.parseInt(setsInput) < 1 || Integer.parseInt(setsInput) > 1000
+        || Double.isNaN(Double.parseDouble(setsInput))); //Continously runs whilst the inputted value is not a valid integer, higher than 0
 
         this._sets = Integer.parseInt(setsInput);
         return this._sets;
