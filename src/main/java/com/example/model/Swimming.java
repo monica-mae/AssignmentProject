@@ -1,7 +1,7 @@
 package com.example.model;
 import java.util.Scanner;
-import java.util.Date;
 import java.time.Duration;
+import java.time.LocalDate;
 
 import com.example.storage.java.ExerciseLog;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -19,7 +19,7 @@ public class Swimming extends Exercise implements Speed{
         this.user = user;
     }
 
-    public Swimming(Date date, Duration duration, double poolLength, double laps, double speed){
+    public Swimming(LocalDate date, Duration duration, double poolLength, double laps, double speed){
         setDate(date);
         setDuration(duration);
         this.poolLength = poolLength;
@@ -109,7 +109,7 @@ public class Swimming extends Exercise implements Speed{
         //Calls calculateSpeed from Speed interface to calculate the speed of the exercise
         speed = calculateSpeed(totalDistance, getDuration());
 
-        System.out.println("Swimming exercise logged: Pool length = " + poolLength + " Number of laps: " + laps + " km, Speed = " + speed + " km/h");
+        System.out.println("Swimming exercise logged: Pool length = " + poolLength + " Number of laps: " + laps + " km, Speed = " + speed + " ft/h");
 
         //Creates json object of information and passes it to the ExerciseLog class to append exercise.json
         ObjectNode json = logExercise();
@@ -134,8 +134,7 @@ public class Swimming extends Exercise implements Speed{
     }
 
     public String toString(){
-        String[] dateArray = getDate().toString().split(" ");
-        return "On " + dateArray[0] + " " + dateArray[1] + " " + dateArray[2] + 
-                ", You swam " + laps + " laps of a " + poolLength + " ft pool " + speed + " ft/hr";
+
+        return "On " + getDate() + ", You swam " + laps + " laps of a " + poolLength + " ft pool with a speed of " + speed + " ft/hr";
     }
 }

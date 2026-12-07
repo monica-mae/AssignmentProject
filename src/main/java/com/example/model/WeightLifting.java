@@ -2,7 +2,7 @@ package com.example.model;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Scanner;
-import java.util.Date;
+import java.time.LocalDate;
 
 import com.example.storage.java.ExerciseLog;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -21,7 +21,7 @@ public class WeightLifting extends Exercise{
         this._user = user;
     }
 
-    public WeightLifting(Date date, Duration duration, String exerciseName, int sets, ArrayList<Integer> reps, double weight){
+    public WeightLifting(LocalDate date, Duration duration, String exerciseName, int sets, ArrayList<Integer> reps, double weight){
         setDate(date);
         setDuration(duration);
         this._exerciseName = exerciseName;
@@ -166,6 +166,8 @@ public class WeightLifting extends Exercise{
         ExerciseLog exerciseLog = new ExerciseLog();
         exerciseLog.setJsonNode(json);
         exerciseLog.logJson();
+
+        System.out.println("Weight lifting exercise logged");
     }
 
 
@@ -177,14 +179,11 @@ public class WeightLifting extends Exercise{
         jsonNode.put("Sets",String.valueOf(_sets));
         jsonNode.put("Reps/set",String.valueOf(_reps));
         jsonNode.put("UserEmail",_user.getEmail());
-        System.out.println(jsonNode);
         return jsonNode;
     }
 
     public String toString(){
-        String[] dateArray = getDate().toString().split(" ");
-        return "On " + dateArray[0] + " " + dateArray[1] + " " + dateArray[2] +
-                    ", you completed " + _exerciseName + ". You did " + _sets +
+        return "On " + getDate() + ", you completed " + _exerciseName + ". You did " + _sets +
                     " sets with a weight of " + _weight + " KG";
     }
 

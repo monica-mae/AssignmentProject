@@ -1,7 +1,9 @@
 package com.example.model;
 import java.time.Duration;
-import java.util.Date;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
+
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -9,7 +11,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 public abstract class Exercise {
     //Parameters
     private String _exerciseType;
-    private Date _date;
+    private LocalDate _date;
     private Duration _duration;
     private ObjectNode _jsonNode;
 
@@ -21,11 +23,11 @@ public abstract class Exercise {
     }
 
     //Getters and setters
-    public Date getDate(){
+    public LocalDate getDate(){
         return this._date;
     }
 
-    public void setDate(Date date){
+    public void setDate(LocalDate date){
         this._date = date;
     }
 
@@ -57,13 +59,20 @@ public abstract class Exercise {
     }
 
     //Asks user to input the date of the exercise 
-    public Date getExerciseDate() {
+    public LocalDate getExerciseDate() {
         
         System.out.println("Please enter the date of the exercise (YYYY/MM/DD):");
 
-        try{
-            _date = new Date(scanner.nextLine());
-            System.out.println(_date); 
+            try{
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
+
+            _date = LocalDate.parse(scanner.nextLine(), formatter);
+
+            System.out.println(_date);
+
+            System.out.println(_date);
+
+            return _date;
             }
         catch (Exception e) {
             System.out.println("Invalid date format. Please enter the date in YYYY/MM/DD format.");

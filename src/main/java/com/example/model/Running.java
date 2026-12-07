@@ -1,10 +1,10 @@
 package com.example.model;
 import java.time.Duration;
+import java.time.LocalDate;
 
 import com.example.storage.java.ExerciseLog;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
-import java.util.Date;
 
 public class Running extends Exercise implements Speed{
     //parameters
@@ -17,7 +17,7 @@ public class Running extends Exercise implements Speed{
         this.user = user;
     }
 
-    public Running(Date date, Duration duration, double distance, double speed){
+    public Running(LocalDate date, Duration duration, double distance, double speed){
         setDate(date);
         setDuration(duration);
         this.distance = distance;
@@ -97,9 +97,7 @@ public class Running extends Exercise implements Speed{
 
     //Outputs info about a running object
     public String toString(){
-        String[] dateArray = getDate().toString().split(" ");
-
-        return "On " + dateArray[0] + " " + dateArray[1] + " " + dateArray[2] + ", you ran " + this.distance + " km in " + getDuration().toMinutes() +
+        return "On " + getDate() + ", you ran " + this.distance + " km in " + getDuration().toMinutes() +
         " minutes with a speed of " + speed + "km/h";
     }
 

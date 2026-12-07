@@ -2,15 +2,12 @@ package com.example.model;
 
 import java.io.IOException;
 import java.time.Duration;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Scanner;
-import java.util.Date;
+import java.time.LocalDate;
 
 import com.example.storage.java.ExerciseLog;
 import com.fasterxml.jackson.databind.JsonNode;
-import java.util.Locale;
-import java.time.Month;
 
 public class ExerciseHistory {
     //parameters
@@ -57,34 +54,10 @@ public class ExerciseHistory {
 
     //Functions
 
-    //Convets a month abbreviation to it's number eg. Nov -> 11
-    public int monthToNum(String monthAbbreviation){
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MMM",Locale.ENGLISH);
-        Month month = Month.from(formatter.parse(monthAbbreviation));
-        return month.getValue();
-    }
 
-    //Formats date into Date data type
-    public Date formatDate(String dateString){
-
-        //Splits the date string at each space and stores each value into dateArray
-        String[] dateArray = dateString.split(" ");
-
-        //Retrieves the day, month and year from the date array
-        String day = dateArray[2];
-        String month = dateArray[1];
-        String year = dateArray[5];
-
-        //Creates a new date string, formatting the date correctly
-        String dateString2 = year + "/" + month + "/" + day;
-        //Converts the date string to a Date type
-        Date date = new Date(dateString2);
-
-        return date;
-    }
 
     //Takes info and creates an instance of Running class and adds to ArrayList
-    public void createRunningArray(JsonNode log, Date date, Duration duration){
+    public void createRunningArray(JsonNode log, LocalDate date, Duration duration){
         //gets speed, removes quotation marks and unit and converts to double
         String speedString = log.get("Speed").toString().replace("\"", "").split(" ")[0];
         Double speed = Double.parseDouble(speedString);
@@ -99,7 +72,7 @@ public class ExerciseHistory {
     }
 
     //takes info and creates an instance of Swimming and adds to ArrayList
-    public void createSwimmingArray(JsonNode log, Date date, Duration duration){
+    public void createSwimmingArray(JsonNode log, LocalDate date, Duration duration){
         //gets speed, removes quotation marks and unit and converts to double
         String speedString = log.get("Speed").toString().replace("\"", "").split(" ")[0];
         Double speed = Double.parseDouble(speedString);
@@ -118,7 +91,7 @@ public class ExerciseHistory {
     }
 
 
-    public void createWeightsArray(JsonNode log, Date date, Duration duration){
+    public void createWeightsArray(JsonNode log, LocalDate date, Duration duration){
         //Retreives the exercise name from the JSON object
         String name = log.get("Name").toString().replace("\"", "");
 
@@ -167,7 +140,10 @@ public class ExerciseHistory {
             String email = log.get("UserEmail").toString().replace("\"", "");
             if (email.equals(_user.getEmail())){
                 //Retrieves the date from each json object and formats it into date
-                Date date = formatDate(log.get("Date").toString().replace("\"", ""));
+                //Date date = formatDate(log.get("Date").toString().replace("\"", ""));
+
+                LocalDate date = LocalDate.parse(log.get("Date").toString().replace("\"", ""));
+
 
                 //Retrieves duration from json object and formats it 
                 String d = log.get("Duration").toString().replace("\"", "");
