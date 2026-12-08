@@ -1,4 +1,5 @@
 package com.example.storage.java;
+
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.File;
@@ -7,6 +8,9 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
+
+//This class reads and writes to Exercise.json. It uses the Jackson dependancy to to append the json file to permanently store exercise logs
+//This allows users to track their exercise over time, rather than using temporary storage which gets lost after the system finishes
 
 public class ExerciseLog {
     //Parameters
@@ -43,7 +47,7 @@ public class ExerciseLog {
     //Reads Exercise.json and stores it into jsonNode
     public JsonNode jsonReader() throws IOException{
         ObjectMapper objectMapper = new ObjectMapper();
-        JsonNode exerciseLogs = objectMapper.readTree(new File("Exercise.json"));
+        JsonNode exerciseLogs = objectMapper.readTree(new File("src/main/resources/Exercise.json"));
         return exerciseLogs;
     }
 
@@ -66,6 +70,6 @@ public class ExerciseLog {
 
         //Updates JSON and writes the new object node to Exercise.json
         updatedJson.set("Exercise",exerciseLogs);
-        objectMapper.writeValue(new File("Exercise.json"), updatedJson);
+        objectMapper.writeValue(new File("src/main/resources/Exercise.json"), updatedJson);
     }
 }

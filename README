@@ -36,9 +36,34 @@ If you would like to run the project from the terminal:
     This system uses Objected-oriented programming to organise and structure the code using objects. This helps to improve code-reusability and structure accross the system.
 
     The Exercise class is an abstract class that stores data and functionality that would be necessary for all types of exercise.
-    Running, Swimming and WeightLifting all inherit from Exercise and use a combination of their own functionality and polymorphism.
+    Running, Swimming and WeightLifting all inherit from Exercise as they have an 'is-a' relationship to exercise (eg. running 'is a' type of exercise) 
+    Each extended class use base functionality from their super class as well as their own functionality. Some also overide their super class functionality using polymorphism to adapt the functionality based on specific needs.
     
     This design structure has optimised security through abstraction and encapsulation and improved scalability in future.
+
+## Design choices
+
+### Input validation
+
+    Across the system, I take multiple user inputs for different values that guide the flow of the system. When creating an account, a user would be asked to input their name, email and password. All of these values are strings and therefore need validating to prevent errors and inconsistant storing of information.
+
+    Name is validated through a type check and presence check. I achieve the type check by testing for any numerical values using a regex. This prevents the user from inputting numbers. I achieve the presence check by using the String.replace(" ", "") function and then using the String.isEmpty() function. I use the   String.replace(" ", "") function first to remove any spaces, to prevent the user from only adding spaces and then use the isEmpty() function to check if there are any characters left. This helps to ensure that User.json remains consistent and every user account stored must contain a name.
+
+    Email is validated through a pattern regex. This ensures that the inputted email follows the standardised format for emails, preventing using from entering their email incorrectly or entering an invalid email format.
+
+    Password is validated using a set of requirements to enhance security. This includes a length check, check for upper case and check for number. The system uses String.length() to compare the number of characters to 8, a pattern regex to check for a numerical value and a for loop to check each character within the inputted password for an uppercase (using the isUpperCase() functionality).
+
+    Across other parts of the system, the user is asked to input a number. This input is collected using Scanner.nextLine() instead of Scanner.nextInt() to prevent an inputMismatch exception from breaking the system if the user inputs a character instead. The system then uses try, catch statemements to attempt to convert the input to an integer or double. This prevents the system from crashing and allows for descriptive error messages to be outputted, to improve usability.
+
+### Reusable methods
+
+    I have made use of reusable methods where possible to enhance code efficiency. Below is an example of a reusable function in my code
+
+    Main.checkUserOption() -> this function takes a hashmap in the parameters which stores the user's options. The function outputs the user options and takes a user input. The input is then validated by checking if the hashmap contains that option. This is used accross the system to provide the user with different options and allow them to specifity their chosen option, reducing complication and improving efficiency.
+
+
+
+
 
 ## Version control 
     You can access the github repository for this project using https://github.com/monica-mae/AssignmentProject

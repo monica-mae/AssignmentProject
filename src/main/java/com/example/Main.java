@@ -8,18 +8,20 @@ import com.example.model.Running;
 import com.example.model.Swimming;
 import com.example.model.UserAccount;
 import com.example.model.WeightLifting;
+import com.example.model.User;
 
 public class Main{
 
     public static void main(String[] args) {
         Main main = new Main();
         
-
         //Runs sign up function from user and assigns the returned user to currentUser
-        // User user = new User();
-        // UserAccount currentUser = user.signUp();
+        User user = new User();
+        UserAccount currentUser = user.signUp();
 
-        UserAccount currentUser = new UserAccount("sarah","sarah@example.com","password");
+
+        
+        //UserAccount currentUser = new UserAccount("sarah","sarah@example.com","password");
 
         //Asks user if they would like to log a new exercise or view their exercise history
         System.out.println("What would you like to do?");
@@ -82,7 +84,7 @@ public class Main{
     }
 
     // reusable function to check for user option 
-    public String checkUserOption(HashMap<String, String> options, Scanner scanner) 
+    public String checkUserOption(HashMap<String, String> options, Scanner scanner) //-> Takes scanner in parameter to ensure unit tests works smoothly
     {
         Boolean firstAttempt = true;
         String option;

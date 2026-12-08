@@ -42,6 +42,7 @@ public class MainTest {
         assertEquals("Running", result);
     }
 
+    //tests checkUserOptions to ensure it accuractly returns the option selected
     @Test 
     public void normalTestUserOption(){
         //Creates a hashmap of different exercise types

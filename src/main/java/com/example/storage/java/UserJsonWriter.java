@@ -7,7 +7,7 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import java.io.File;
 import java.io.IOException;
 
-
+//This class is used to write to User.json, it uses the Jackson dependancy to append the json file to permanently store information about user accounts
 
 public class UserJsonWriter {
 
@@ -45,7 +45,7 @@ public class UserJsonWriter {
         }
         //Sets the JSON array of users and writes it to the JSON file
         updatedJson.set("Users",users);
-        objectMapper.writeValue(new File("User.json"), updatedJson);
+        objectMapper.writeValue(new File("src/main/resources/User.json"), updatedJson);
 
         return userAccount;
     }

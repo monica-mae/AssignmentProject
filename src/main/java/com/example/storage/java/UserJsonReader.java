@@ -5,7 +5,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 
-
+//This class is used to read User.json, it uses the Jackson dependancy to access the json file and gather the information about user accounts
 public class UserJsonReader {
     //Constructor
     public UserJsonReader(){
@@ -15,7 +15,7 @@ public class UserJsonReader {
     //Reads JSON file and returns jsonNode of users
     public JsonNode jsonReader() throws IOException{
         ObjectMapper objectMapper = new ObjectMapper();
-        JsonNode jsonNode = objectMapper.readTree(new File("User.json"));
+        JsonNode jsonNode = objectMapper.readTree(new File("src/main/resources/User.json"));
         return jsonNode;
     }
 
