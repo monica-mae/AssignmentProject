@@ -161,8 +161,8 @@ public class WeightLifting extends Exercise{
         }while(this._exerciseName.replace(" ", "").isEmpty()); 
 
         return this._exerciseName;
-
     }
+
 
     //Calls necesary functions to log a weight lifting exercise
     public void logWeightLifting(){

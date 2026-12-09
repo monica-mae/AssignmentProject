@@ -101,7 +101,7 @@ public class ExerciseHistory {
     }
 
 
-    //Creates new WeightLifting object using extracted information from json and adds to weightsHistory ArrayList
+    //Creates new WeightLifting object using extracted information from json and adds to weightsHistory ArrayList 
     public void createWeightsArray(JsonNode log, LocalDate date, Duration duration){
         //Extracts exercise name
         String name = log.get("Name").toString().replace("\"", "");

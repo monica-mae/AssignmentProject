@@ -31,6 +31,26 @@ public class ExerciseTest {
         assertEquals(expected, result);
    }
 
+    //Tests exercise.getExerciseDate to ensure it doesn't accept and invalid date but does accept the second input
+    //TC-ExerciseLog-002
+   @Test 
+   public void erroneousGetExerciseDate(){
+        //Sets first user input to date-2026 (invalid date format) and second user input to 2026/12/11 (valid date format)
+        String data = "date-2026\n2026/12/11";
+        System.setIn(new ByteArrayInputStream(data.getBytes()));
+
+        Exercise exercise = new Exercise() {};
+        LocalDate result = exercise.getExerciseDate();
+
+        //Creates expected date to be returned
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
+        LocalDate expected = LocalDate.parse("2026/12/11", formatter);
+
+        //Checks thats when 2026/12/11 is inputted, the date value is returned" is returned
+        assertEquals(expected, result);
+   }
+
+   //Tests exercise.getExerciseDuration() to ensure a valid duration input is accepted and returned
    @Test 
    public void testGetExerciseDuration(){
         //Sets user input to 30
@@ -43,6 +63,52 @@ public class ExerciseTest {
         //Checks thats when 30 is inputted, the integer of 30 is returned
         assertEquals(30, result);
    }
+
+   //erroneous test on exercise.getExerciseDuration() to ensure a char is not accepted
+   //TC-ExerciseLog-003 / TC-ExerciseLog-004
+    @Test 
+   public void erroneousGetExerciseDuration(){
+        //Sets first user input to "a" and second user input to 30
+        String data = "a\n30";
+        System.setIn(new ByteArrayInputStream(data.getBytes()));
+
+        Exercise exercise = new Exercise() {};
+        int result = exercise.getExerciseDuration();
+    
+        //Checks thats when 30 is inputted, the integer of 30 is returned
+        assertEquals(30, result);
+   }
+
+    //erroneous test on exercise.getExerciseDuration() to ensure a negative value is not accepted
+   //TC-ExerciseLog-005 / TC-ExerciseLog-006
+    @Test 
+   public void negativeGetExerciseDuration(){
+        //Sets first user input to "-5" and second user input to 30
+        String data = "-5\n30";
+        System.setIn(new ByteArrayInputStream(data.getBytes()));
+
+        Exercise exercise = new Exercise() {};
+        int result = exercise.getExerciseDuration();
+    
+        //Checks thats when 30 is inputted, the integer of 30 is returned
+        assertEquals(30, result);
+   }
+
+    //erroneous test on exercise.getExerciseDuration() to ensure a value higher than 1000 is not accepted
+   //TC-ExerciseLog-007 / TC-ExerciseLog-008
+    @Test 
+   public void largeGetExerciseDuration(){
+        //Sets first user input to "1005" and second user input to 30
+        String data = "1005\n30";
+        System.setIn(new ByteArrayInputStream(data.getBytes()));
+
+        Exercise exercise = new Exercise() {};
+        int result = exercise.getExerciseDuration();
+    
+        //Checks thats when 30 is inputted, the integer of 30 is returned
+        assertEquals(30, result);
+   }
+
 
    //Boundary test to ensure 1 (the lower boundary) is accepted by getExerciseDuration
    @Test 
