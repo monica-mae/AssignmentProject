@@ -205,6 +205,19 @@ public class WeightLiftingTest {
         assertEquals(3, test, 0.001);
     }
 
+    //Erroneous test on getSetsInput() to ensure a value larger than 1000 is not accepted
+    //TC-ExerciseLog-049 / TC-ExerciseLog-050
+    @Test 
+    public void largeGetSetsInput(){
+        //Sets first user input to 1001 and second user input to 3
+        String data = "1001\n3";
+        System.setIn(new ByteArrayInputStream(data.getBytes()));
+
+        WeightLifting weightLifting = new WeightLifting(testUser);
+        double test = weightLifting.getSetsInput();
+
+        assertEquals(3, test, 0.001);
+    }
 
 
 
@@ -260,15 +273,17 @@ public class WeightLiftingTest {
         assertEquals(expected, reps);
     }
 
+    //Erroneous test to ensure that a char value is not accepted as a rep
+    //TC-ExerciseLog-051
     @Test 
-    public void GetRepsPerSet(){
-        //Sets number of reps to 1, 2 and 3
-        String data = "1\n2\n3";
+    public void erroneousGetRepsPerSet(){
+        //Sets number of reps to a, 2, 3
+        String data = "a\n2\n3";
         System.setIn(new ByteArrayInputStream(data.getBytes()));
 
         //Creates instance of weightLifting and sets the number of sets to 3
         WeightLifting weightLifting = new WeightLifting(testUser);
-        weightLifting.setSets(3);
+        weightLifting.setSets(2);
 
         //Calls getRepsPerSet to recieve actual ArrayList
         ArrayList<Integer> reps = weightLifting.getRepsPerSet();
@@ -276,7 +291,6 @@ public class WeightLiftingTest {
         //Expected array list to be returned
         ArrayList<Integer> expected = new ArrayList<Integer>(){
             {
-                add(1);
                 add(2);
                 add(3);
             }
@@ -285,6 +299,142 @@ public class WeightLiftingTest {
         //Compares the 2 array lists to ensure they are equal
         assertEquals(expected, reps);
     }
+
+    //Erroneous test to ensure that a double is not accepted as a rep
+    //TC-ExerciseLog-052
+    @Test 
+    public void doubleGetRepsPerSet(){
+        //Sets number of reps to 3.5, 2, 3
+        String data = "3.5\n2\n3";
+        System.setIn(new ByteArrayInputStream(data.getBytes()));
+
+        //Creates instance of weightLifting and sets the number of sets to 3
+        WeightLifting weightLifting = new WeightLifting(testUser);
+        weightLifting.setSets(2);
+
+        //Calls getRepsPerSet to recieve actual ArrayList
+        ArrayList<Integer> reps = weightLifting.getRepsPerSet();
+
+        //Expected array list to be returned
+        ArrayList<Integer> expected = new ArrayList<Integer>(){
+            {
+                add(2);
+                add(3);
+            }
+        };
+
+        //Compares the 2 array lists to ensure they are equal
+        assertEquals(expected, reps);
+    }
+
+    //Erroneous test to ensure that zero is not accepted as a rep
+    //TC-ExerciseLog-053 / TC-ExerciseLog-054
+    @Test 
+    public void zeroGetRepsPerSet(){
+        //Sets number of reps to 0, 2, 3
+        String data = "0\n2\n3";
+        System.setIn(new ByteArrayInputStream(data.getBytes()));
+
+        //Creates instance of weightLifting and sets the number of sets to 3
+        WeightLifting weightLifting = new WeightLifting(testUser);
+        weightLifting.setSets(2);
+
+        //Calls getRepsPerSet to recieve actual ArrayList
+        ArrayList<Integer> reps = weightLifting.getRepsPerSet();
+
+        //Expected array list to be returned
+        ArrayList<Integer> expected = new ArrayList<Integer>(){
+            {
+                add(2);
+                add(3);
+            }
+        };
+
+        //Compares the 2 array lists to ensure they are equal
+        assertEquals(expected, reps);
+    }
+
+    //Erroneous test to ensure that a negative value is not accepted as a rep
+    //TC-ExerciseLog-053 / TC-ExerciseLog-054
+    @Test 
+    public void negativeGetRepsPerSet(){
+        //Sets number of reps to -2 ,2, 3
+        String data = "-2\n2\n3";
+        System.setIn(new ByteArrayInputStream(data.getBytes()));
+
+        //Creates instance of weightLifting and sets the number of sets to 3
+        WeightLifting weightLifting = new WeightLifting(testUser);
+        weightLifting.setSets(2);
+
+        //Calls getRepsPerSet to recieve actual ArrayList
+        ArrayList<Integer> reps = weightLifting.getRepsPerSet();
+
+        //Expected array list to be returned
+        ArrayList<Integer> expected = new ArrayList<Integer>(){
+            {
+                add(2);
+                add(3);
+            }
+        };
+
+        //Compares the 2 array lists to ensure they are equal
+        assertEquals(expected, reps);
+    }
+
+    //Erroneous test to ensure that NaN is not accepted as a rep
+    //TC-ExerciseLog-055
+    @Test 
+    public void nanGetRepsPerSet(){
+        //Sets number of reps to NaN, 2, 3
+        String data = "NaN\n2\n3";
+        System.setIn(new ByteArrayInputStream(data.getBytes()));
+
+        //Creates instance of weightLifting and sets the number of sets to 3
+        WeightLifting weightLifting = new WeightLifting(testUser);
+        weightLifting.setSets(2);
+
+        //Calls getRepsPerSet to recieve actual ArrayList
+        ArrayList<Integer> reps = weightLifting.getRepsPerSet();
+
+        //Expected array list to be returned
+        ArrayList<Integer> expected = new ArrayList<Integer>(){
+            {
+                add(2);
+                add(3);
+            }
+        };
+
+        //Compares the 2 array lists to ensure they are equal
+        assertEquals(expected, reps);
+    }
+
+    //Erroneous test to ensure that a value higher than 1000 is not accepted as a rep
+    //TC-ExerciseLog-056 / TC-ExerciseLog-057
+    @Test 
+    public void largeGetRepsPerSet(){
+        //Sets number of reps to 1001 ,2, 3
+        String data = "1001\n2\n3";
+        System.setIn(new ByteArrayInputStream(data.getBytes()));
+
+        //Creates instance of weightLifting and sets the number of sets to 3
+        WeightLifting weightLifting = new WeightLifting(testUser);
+        weightLifting.setSets(2);
+
+        //Calls getRepsPerSet to recieve actual ArrayList
+        ArrayList<Integer> reps = weightLifting.getRepsPerSet();
+
+        //Expected array list to be returned
+        ArrayList<Integer> expected = new ArrayList<Integer>(){
+            {
+                add(2);
+                add(3);
+            }
+        };
+
+        //Compares the 2 array lists to ensure they are equal
+        assertEquals(expected, reps);
+    }
+
 
     //tests the boundaries on getRepsPerSet()
     @Test 
