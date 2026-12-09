@@ -49,6 +49,8 @@ public abstract class Exercise {
         return _jsonNode;
     }
 
+    //Functions
+
     //Reusable function, used by Exercise and it's extended classes to validate inputs that are intended to be a double
     public boolean checkForDouble(String userInput){
         try{ //Uses a try catch statement to prevent the system from crashing if a double has not been inputted

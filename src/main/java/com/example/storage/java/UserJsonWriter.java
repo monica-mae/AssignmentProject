@@ -8,6 +8,7 @@ import java.io.File;
 import java.io.IOException;
 
 //This class is used to write to User.json, it uses the Jackson dependancy to append the json file to permanently store information about user accounts
+//This allows users to create a new account that they can later sign into
 
 public class UserJsonWriter {
 

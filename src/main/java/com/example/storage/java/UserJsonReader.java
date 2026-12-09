@@ -6,6 +6,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 //This class is used to read User.json, it uses the Jackson dependancy to access the json file and gather the information about user accounts
+//This allows users to sign into their accounts
+
 public class UserJsonReader {
     //Constructor
     public UserJsonReader(){

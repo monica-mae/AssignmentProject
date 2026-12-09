@@ -21,11 +21,6 @@
             "password": "jefjfjWIJDI2"
         },
         {
-            "name": "Monica",
-            "email": "monica@example.com",
-            "password": "uefusfhDEJWDI23"
-        },
-        {
             "name": "Jane Doe",
             "email": "jane.doe@example.com",
             "password": "Password123"
@@ -49,11 +44,6 @@
             "name": "Anna",
             "email": "anna@example.com",
             "password": "Password325"
-        },
-        {
-            "email": "dave@example.com",
-            "password": "Password1234",
-            "name": "Dave"
         }
     ]
 }

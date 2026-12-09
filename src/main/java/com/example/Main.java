@@ -19,10 +19,6 @@ public class Main{
         User user = new User();
         UserAccount currentUser = user.signUp();
 
-
-        
-        //UserAccount currentUser = new UserAccount("sarah","sarah@example.com","password");
-
         //Asks user if they would like to log a new exercise or view their exercise history
         System.out.println("What would you like to do?");
         Scanner scanner = new Scanner(System.in);
