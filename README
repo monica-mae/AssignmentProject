@@ -39,7 +39,7 @@ If you would like to run the project from the terminal:
     Running, Swimming and WeightLifting all inherit from Exercise as they have an 'is-a' relationship to exercise (eg. running 'is a' type of exercise) 
     Each extended class use base functionality from their super class as well as their own functionality. Some also overide their super class functionality using polymorphism to adapt the functionality based on specific needs.
     
-    This design structure has optimised security through abstraction and encapsulation and improved scalability in future.
+    This design structure also uses abstraction and encapsulation
 
 ## Design choices
 
